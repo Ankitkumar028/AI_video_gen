@@ -1,0 +1,9 @@
+{
+  "channel": { "name": "Ankitkumar Yadav", "handle": "@ankitkumar_yv", "niche": "Tech and AI news explained: what happened, why, and what it means for people in India" },
+  "language": "en",
+  "voice": { "mode": "ai", "name": "am_michael", "lang": "en-us", "speed": 1.0, "line_gap": 0.28, "scene_gap": 0.55 },
+  "video": { "width": 1920, "height": 1080, "fps": 30, "crf": 19, "encoder": "auto" },
+  "audio": { "lufs": -14, "music": true, "music_gain": 0.10 },
+  "look": { "bg": "#10131F", "panel": "#1B2033", "ink": "#F6F1E7", "muted": "#97A0B8", "accent": "#FF7A33", "second": "#35C2B4", "danger": "#FF4D5E", "font": "Bahnschrift, 'Segoe UI', Arial, sans-serif", "captions": true },
+  "rules": { "target_minutes": [3, 8], "min_sources_per_claim": 1, "approve_script_before_render": true }
+}

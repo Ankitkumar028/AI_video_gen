@@ -1,0 +1,9 @@
+.venv/
+models/
+__pycache__/
+episodes/*/build/
+episodes/*/out/
+episodes/*/vo/
+.env
+*.zip
+.claude/settings.local.json

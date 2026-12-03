@@ -1,0 +1,12 @@
+# AI_video_gen
+Turns a topic into a fact-checked, narrated explainer video, using Claude Code and free local tools.
+
+Setup (Windows): install Python 3.13, Node 22+ and Chrome, then run `powershell -ExecutionPolicy Bypass -File scripts\setup.ps1`.
+Open this folder in Claude Code and say "Brainstorm topics" or "Make a video about ...".
+
+- `studio.config.json`: language, voice, colours, rules
+- `.claude/skills/ai-video-studio/`: the workflow
+- `engine/`, `scripts/`: drawing, voice and rendering
+- `episodes/ram-crisis/`: a complete example
+
+Third-party tools are downloaded by setup, not included: Kokoro voice model (Apache-2.0), kokoro-onnx, imageio-ffmpeg.
