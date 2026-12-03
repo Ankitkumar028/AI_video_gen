@@ -7,3 +7,6 @@ episodes/*/vo/
 .env
 *.zip
 .claude/settings.local.json
+research/
+analytics/
+episodes/*/brief.md

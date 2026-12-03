@@ -39,6 +39,7 @@ const Studio = (() => {
   return {
     types, K,
     load(o) { C = o.config; L = C.look; E = o.episode; T = o.timing; cv.width = C.video.width; cv.height = C.video.height; for (const s of E.scenes) if (!types[s.type]) throw new Error(`Unknown scene type "${s.type}" in ${s.id}`); },
+    thumb() { cv.width = 1280; cv.height = 720; g.setTransform(1280 / W, 0, 0, 720 / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H); types.thumb(K); return cv.toDataURL('image/jpeg', .92); },
     frame(t) {
       let i = T.scenes.findIndex(s => t < s.end); if (i < 0) i = T.scenes.length - 1; const ts = T.scenes[i], d = E.scenes[i];
       g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H);

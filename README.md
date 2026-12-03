@@ -5,7 +5,8 @@ Setup (Windows): install Python 3.13, Node 22+ and Chrome, then run `powershell 
 Open this folder in Claude Code and say "Brainstorm topics" or "Make a video about ...".
 
 - `studio.config.json`: language, voice, colours, rules
-- `.claude/skills/ai-video-studio/`: the workflow
+- `.claude/skills/ai-video-studio/`: the main workflow, which calls the four below
+- `youtube-demand-supply`, `youtube-seo`, `youtube-recommendation`, `youtube-analytics`: topic research, metadata, retention, results
 - `engine/`, `scripts/`: drawing, voice and rendering
 - `episodes/ram-crisis/`: a complete example
 

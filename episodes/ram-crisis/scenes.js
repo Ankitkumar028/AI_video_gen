@@ -47,4 +47,11 @@
     K.alpha(q, () => { K.text('memory', 350, 690, { size: 42, align: 'center' }); K.text('illustrative share of cost', 570, 150, { size: 30, align: 'center', color: L.muted, weight: 400 }); });
     K.alpha(r, () => { K.text('+' + Math.round(16 * r) + '%', 1430, 530, { size: 250, align: 'center', color: L.accent }); K.text('average phone price in India, first half of 2026', 1430, 630, { size: 46, align: 'center', weight: 400, max: 700 }); });
   };
+  T.thumb = K => {
+    const L = K.L; g.fillStyle = L.accent; g.beginPath(); g.moveTo(1130, 0); g.lineTo(1920, 0); g.lineTo(1920, 1080); g.lineTo(900, 1080); g.fill();
+    K.at(1440, 560, 1, .12, () => { K.phone(0, 0, 900); K.chip(0, 0, 250, L.second, 'RAM'); for (const [x, y, r] of [[125, -125, 62], [60, -150, 50], [150, -50, 52]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = L.panel; g.fill(); } });
+    K.text('SAME PHONE', 90, 300, { size: 150, max: 1000, maxLines: 1 });
+    K.text('+₹2,000', 80, 590, { size: 270, color: L.danger, max: 860, maxLines: 1 });
+    K.text('AI ATE THE RAM', 90, 800, { size: 112, color: L.second, max: 830, maxLines: 1 });
+  };
 })();

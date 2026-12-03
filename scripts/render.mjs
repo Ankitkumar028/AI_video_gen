@@ -1,5 +1,6 @@
 // node scripts/render.mjs episodes/<name>            -> out/<name>.mp4
 // node scripts/render.mjs episodes/<name> --stills   -> build/stills/*.jpg (late in every scene), or --stills 3,12.5
+// node scripts/render.mjs episodes/<name> --thumb   -> out/thumbnail.jpg (needs Studio.types.thumb in scenes.js)
 // Drives the Chrome/Edge already on this computer; no npm packages.
 import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { spawn, spawnSync } from 'node:child_process'; import { once } from 'node:events'; import { pathToFileURL, fileURLToPath } from 'node:url';
@@ -25,7 +26,10 @@ try {
   await run(`Studio.load(${JSON.stringify({ config, episode, timing })})`);
   const frame = async t => Buffer.from((await run(`Studio.frame(${t})`)).split(',')[1], 'base64');
   const i = process.argv.indexOf('--stills');
-  if (i > 0) {
+  if (process.argv.includes('--thumb')) {
+    const out = path.join(ep, 'out'); fs.mkdirSync(out, { recursive: true });
+    fs.writeFileSync(path.join(out, 'thumbnail.jpg'), Buffer.from((await run('Studio.thumb()')).split(',')[1], 'base64')); console.log('thumbnail ->', path.join(out, 'thumbnail.jpg'));
+  } else if (i > 0) {
     const dir = path.join(ep, 'build/stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     const list = process.argv[i + 1] ? process.argv[i + 1].split(',').map(t => [`t_${t}`, +t]) : timing.scenes.map((s, n) => [`${String(n + 1).padStart(2, '0')}_${s.id}`, s.end - 0.7]);
     for (const [n, t] of list) fs.writeFileSync(path.join(dir, n + '.jpg'), await frame(t));
