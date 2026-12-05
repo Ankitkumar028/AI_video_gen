@@ -28,6 +28,7 @@ Follow `references/script.md` and the script pass of `youtube-recommendation`. W
 - Built-in types: `title` (title, sub), `statement` (parts), `counter` (to, prefix, suffix, label), `bars` (title, bars, and `max`: 100 for percentages), `list` (title, items). `line` on an item is the index of the spoken line that reveals it.
 - At least half the scenes must be drawings made for this episode in `episodes/<slug>/scenes.js` (`Studio.types.name = (K, s) => {}`). Never copy another episode's custom scenes: YouTube does not monetise template-made videos.
 - Keep drawings above y=900; captions sit at 918-992 and sources at 1040.
+- **Short** (vertical 9:16, 1080x1920): add `"format": "short"` to `episode.json`. Draw only inside `K.safe` (x 60-900, y 220-1500), because YouTube's title, channel name and buttons cover the bottom and right; built-in types already do. Captions sit at y 1348-1444 and sources at the top. `K.W`, `K.H` and `K.vertical` give the shape. While drawing, `"show_safe_area": true` outlines the box in pink; remove it before the final render. Keep a Short under 60 seconds unless the idea needs more (the limit is 3 minutes), change the picture at least every 8 seconds, and make the last line lead back into the first so it loops.
 If `approve_script_before_render` is true, show the script and wait for a yes before rendering the full video.
 
 ## 4. Voice, check, render
@@ -36,10 +37,13 @@ If `approve_script_before_render` is true, show the script and wait for a yes be
     node scripts/render.mjs episodes/<slug> --stills
     node scripts/render.mjs episodes/<slug>
 Look at every still and fix overlaps, clipped text and wrong numbers before the full render. Then check frames from the MP4.
-Own voice: one recording per scene at `episodes/<slug>/vo/<scene id>.wav` (or mp3); rerun all the commands. With `voice.mode` set to `own`, a missing recording is an error.
+Own voice (wav, mp3 or m4a), then rerun all the commands:
+- One take of the whole script at `episodes/<slug>/vo/full.m4a`, pausing about half a second between lines. `voice.py` finds the pauses and matches them to the lines; it prints `check line N` where a line's length does not fit its text. Then look at stills where those lines start.
+- Or one recording per scene at `episodes/<slug>/vo/<scene id>.m4a`.
+With `voice.mode` set to `own`, a missing recording is an error.
 
 ## 5. Deliver
-Draw a thumbnail (`Studio.types.thumb` in `scenes.js`, then `node scripts/render.mjs episodes/<slug> --thumb`) and run `youtube-seo`. Give the MP4 path, length, `sources.md` and `upload.md`. List weakly sourced claims. Never upload, publish or push without the user's explicit yes.
+Draw 2 or 3 thumbnails with different ideas (`Studio.types.thumb`, `thumbB`, `thumbC` in `scenes.js`, then `node scripts/render.mjs episodes/<slug> --thumb`) and run `youtube-seo`. A Short's cover is 9:16 (the same `thumb*` types render 1080x1920). Only Partner Program channels can upload one, in YouTube Studio (https://support.google.com/youtube/answer/72431); others pick a frame in the app, so make the first frame readable on its own too. A Short's `seo.json` needs no chapters. Give the MP4 path, length, `sources.md` and `upload.md`. List weakly sourced claims. Never upload, publish or push without the user's explicit yes.
 
 ## 6. After upload
 When the user shares Studio numbers, run `youtube-analytics`. Its lessons feed the next step 1.

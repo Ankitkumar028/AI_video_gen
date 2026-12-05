@@ -6,3 +6,4 @@
 - Answer YouTube's altered or synthetic content question honestly.
 - YouTube policy to recheck before each batch: https://support.google.com/youtube/answer/1311392 (read 3 Dec 2026: generic, repetitive, template-made content is not monetised; AI used for original work is allowed).
 - Never run downloaded skills or repos before reading their code.
+- Topics about Anthropic or Claude: the AI writing the script is made by Anthropic. Say so in the script or description, and rely on independent sources.

@@ -1,8 +1,11 @@
 """Narration, timing and soundtrack for one episode.
 usage: .venv/Scripts/python scripts/voice.py episodes/<name>
 Each spoken line is voiced separately, so timings are exact and need no transcription.
-To use your own voice, save one recording per scene as episodes/<name>/vo/<scene id>.wav (or .mp3).
-Those scenes use your recording; line timings inside them are estimated from text length.
+Own voice, either way (wav, mp3 or m4a):
+- one recording of the whole script: episodes/<name>/vo/full.m4a. Pause about half a second between lines;
+  the pauses are found and used as line boundaries, so check the printed timings.
+- one recording per scene: episodes/<name>/vo/<scene id>.m4a. Line timings inside it are estimated from text length.
+AI voice speed and pauses can be set per episode with "speed", "line_gap" and "lead" in episode.json (a Short reads faster, with shorter pauses).
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -24,19 +27,79 @@ def speak(text):
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(str(ROOT / 'models/kokoro-v1.0.onnx'), str(ROOT / 'models/voices-v1.0.bin'))
-    a, sr = _k.create(text, voice=V['name'], speed=V['speed'], lang=V['lang'])
+    a, sr = _k.create(text, voice=V['name'], speed=data.get('speed', V['speed']), lang=V['lang'])
     assert sr == SR
     return np.asarray(a, np.float32).ravel()
 
-def own(sid):
+def load(name):
     for ext in ('wav', 'mp3', 'm4a'):
-        p = ep / 'vo' / f'{sid}.{ext}'
+        p = ep / 'vo' / f'{name}.{ext}'
         if p.exists():
             raw = subprocess.run([FF, '-loglevel', 'error', '-i', str(p), '-ac', '1', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
-            return np.frombuffer(raw, np.float32)
-    if V['mode'] == 'own': sys.exit(f'Missing recording: vo/{sid}.wav')
+            return np.frombuffer(raw, np.float32).copy()
+
+def own(sid):
+    a = load(sid)
+    if a is None and V['mode'] == 'own': sys.exit(f'Missing recording: vo/{sid}.m4a (or vo/full.m4a for the whole script)')
+    return a
+
+def split_full(a, texts):
+    """Line (start, end) seconds in one recording. Picks pauses so each line's length best matches its share of the text,
+    preferring longer pauses; a pause inside a sentence (after "Ruko.") is then not mistaken for the end of a line."""
+    n, hop = len(texts), int(.02 * SR); e = np.sqrt(np.convolve(a**2, np.ones(hop) / hop, 'same')[::hop] + 1e-12)
+    loud = e > max(np.percentile(e, 95) * .06, 1e-4); idx = np.flatnonzero(loud)
+    if len(idx) == 0: sys.exit('vo/full: no speech found')
+    first, last = idx[0], idx[-1] + 1; runs, i = [], first
+    while i < last:
+        if not loud[i]:
+            j = i
+            while j < last and not loud[j]: j += 1
+            if j - i >= 6: runs.append((i, j))  # 0.12 s or longer
+            i = j
+        else: i += 1
+    if len(runs) < n - 1:
+        print(f'WARNING: found {len(runs) + 1} spoken parts for {n} lines; leave a clear pause between lines and record again', flush=True)
+        w = np.cumsum([0] + [len(t) for t in texts]) / sum(len(t) for t in texts)
+        return [((first + (last - first) * w[k]) * .02, (first + (last - first) * w[k + 1]) * .02) for k in range(n)]
+    share = np.array([len(t) + 8 for t in texts], float); share /= share.sum()
+    speech = last - first - sum(j - i for i, j in runs)
+    m, INF = len(runs), float('inf')
+    def seg(k, a0, b0):  # cost of line k spanning from frame a0 to b0
+        exp = share[k] * speech; return ((b0 - a0 - exp) / exp) ** 2
+    starts = [first] + [j for _, j in runs]; ends = [i for i, _ in runs] + [last]
+    # best[k][r]: lines 0..k placed, line k ends at pause r (r == m: end of recording)
+    best = [[INF] * (m + 1) for _ in range(n)]; prev = [[-1] * (m + 1) for _ in range(n)]
+    for r in range(m + 1): best[0][r] = seg(0, first, ends[r]) - (0 if r == m else .02 * (runs[r][1] - runs[r][0]))
+    for k in range(1, n):
+        for r in range(k, m + 1):
+            for q in range(k - 1, r):
+                c = best[k - 1][q] + seg(k, starts[q + 1], ends[r]) - (0 if r == m else .02 * (runs[r][1] - runs[r][0]))
+                if c < best[k][r]: best[k][r], prev[k][r] = c, q
+    cut, r = [], m
+    for k in range(n - 1, -1, -1): cut.append(r); r = prev[k][r]
+    cut = cut[::-1]; out, s0 = [], first
+    for r in cut: out.append((s0 * .02, ends[r] * .02)); s0 = starts[r + 1] if r < m else last
+    return out
+
+FULL = load('full')
 
 chunks, scenes, t = [], [], 0.0
+if FULL is not None:  # one recording: lines come from its pauses, scenes follow the script order
+    all_lines = [l for s in data['scenes'] for l in s['lines']]; parts = split_full(FULL, [l['text'] for l in all_lines])
+    while len(parts) < len(all_lines): parts.append(parts[-1])
+    lead = .3; trim = max(0, int((parts[0][0] - lead) * SR)); FULL = FULL[trim:]; off = trim / SR
+    rate = [(e - b) / max(1, len(l['text'])) for (b, e), l in zip(parts, all_lines)]; med = float(np.median(rate))
+    k = 0
+    for s in data['scenes']:
+        lines = []
+        for l in s['lines']:
+            b, e = parts[k]; k += 1; lines.append({'text': l['text'], 'start': b - off, 'end': e - off})
+            if not med / 2.2 < rate[k - 1] < med * 2.2: print(f'  check line {k}: its length does not match its text; a pause may be missing or extra', flush=True)
+        scenes.append({'id': s['id'], 'start': lines[0]['start'] - .15 if scenes else 0.0, 'end': 0, 'lines': lines})
+    for a, b in zip(scenes, scenes[1:]): a['end'] = b['start']
+    tail = int(.8 * SR); chunks = [FULL, np.zeros(tail, np.float32)]; t = len(FULL) / SR + .8; scenes[-1]['end'] = t
+    for s in scenes: print(f"{s['id']:<14}{s['start']:7.2f} - {s['end']:7.2f}  own voice (full)", flush=True)
+    data['scenes'] = []  # nothing left for the per-scene loop below
 def add(a):
     global t
     chunks.append(a); t += len(a) / SR
@@ -44,7 +107,7 @@ def gap(s): add(np.zeros(int(s * SR), np.float32))
 
 for s in data['scenes']:
     start, lines, rec = t, [], own(s['id'])
-    gap(s.get('lead', 0.25))
+    gap(s.get('lead', data.get('lead', 0.25)))
     if rec is not None:
         n = [len(l['text']) for l in s['lines']]; t0, d = t, len(rec) / SR; done = 0
         for l, c in zip(s['lines'], n):
@@ -53,7 +116,7 @@ for s in data['scenes']:
     else:
         for l in s['lines']:
             a = speak(l.get('say', l['text'])); b = t; add(a)
-            lines.append({'text': l['text'], 'start': b, 'end': t}); gap(V['line_gap'])
+            lines.append({'text': l['text'], 'start': b, 'end': t}); gap(data.get('line_gap', V['line_gap']))
     gap(s.get('hold', V['scene_gap']))
     scenes.append({'id': s['id'], 'start': start, 'end': t, 'lines': lines})
     print(f"{s['id']:<14}{start:7.2f} - {t:7.2f}  {'own voice' if rec is not None else V['name']}", flush=True)

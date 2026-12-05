@@ -12,5 +12,7 @@ description: Reviews a published video's YouTube Studio numbers, finds the weake
    - **A drop at one moment:** open the script at that time and name the cause.
    - **Good retention, few views:** make a follow-up for the same viewer, then test the title or thumbnail.
 4. Compare with this channel's own videos by traffic source. Under a few hundred impressions, say "too early to judge" and change nothing.
+   - **Sample size:** retention percentages that move in equal steps reveal the viewer count (steps of about 7.7% mean about 13 viewers). Under about 100 viewers, treat the retention curve as a hint only, and say so.
+   - **Pasted analysis:** Studio's own explanations are useful but can overread small samples. Check every claim against the numbers.
 5. Recommend one change, with the number that supports it.
 6. Add dated lines to `analytics/learnings.md`: what happened, likely cause, confidence, what to do next time. One video is a hint, not a rule.

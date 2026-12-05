@@ -16,10 +16,11 @@ Use twice: on the script before voicing, and on the timing before rendering. Nob
 ## Script pass
 1. **One viewer.** Name them and the video they just watched. Ours should be the obvious next one.
 2. **Click match.** Title, thumbnail and first line are about the same thing. The first 5 seconds confirm the click.
-3. **First 30 seconds:** concrete moment, stakes for the viewer, an open question. No logo, greeting or slow title card.
+3. **First 30 seconds:** say the core claim within 10 seconds, in the viewer's terms (what changes for them and why). Then one concrete example. At most 1 or 2 numbers before the explanation; supporting statistics go after it. No logo, greeting or slow title card.
 4. **Middle:** every 30 to 45 seconds answer one question and open another. Put a surprise near the midpoint.
-5. **End:** finish on the payoff, then point to one specific next video. No long goodbye.
-6. **Originality:** at least one thing only this channel has: the user's price, test, screen recording or opinion. Ask for it.
+5. **Forecasts and expert lists:** one line, then back to the viewer. A list of who-predicts-what loses people.
+6. **End:** finish on the payoff, then point to one specific next video. No long goodbye.
+7. **Originality:** at least one thing only this channel has: the user's price, test, screen recording or opinion. Ask for it.
 
 ## Timing pass
 After `voice.py`: `.venv/Scripts/python scripts/retention.py episodes/<slug>`. Fix or justify every "improve" line before rendering.
@@ -30,7 +31,16 @@ After `voice.py`: `.venv/Scripts/python scripts/retention.py episodes/<slug>`. F
 - A pinned comment asking something easy and specific.
 - A title/thumbnail test plan. Change one idea at a time.
 
+## Packaging for Home (this channel's main traffic)
+A small channel's first views mostly come from Home and Up Next, where nobody searched for the topic. The title and thumbnail must make a stranger feel "this is about me" without the topic name doing the work:
+- Name the viewer's stake or a surprising consequence, not the subject ("Your next phone will cost more" beats "DRAM shortage explained").
+- Thumbnail: one big object, at most 3 words, adding something the title does not say. Check it at phone size beside real Home thumbnails.
+- Prepare 2 or 3 genuinely different thumbnail ideas, and use Test & Compare when the channel has access.
+
 ## AI search (our inference, not YouTube guidance)
 Assistants and AI summaries work from text, so make it clean: answer the main question in one self-contained spoken sentence, define terms, name sources and dates aloud, upload corrected captions, use question-style chapter titles.
 
 Never use clickbait, fake urgency, bought views, sub-for-sub or engagement bait.
+
+## Evidence log
+See `analytics/learnings.md` (private). Rules above that came from this channel's own results: core claim in 10 seconds, 1 or 2 early numbers, one-line forecasts, Home packaging (from "AI Ate Your Phone's RAM", 4 Dec 2026, CTR 1.05%).

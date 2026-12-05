@@ -1,12 +1,18 @@
 // The stage. Every frame is a pure function of time, so renders are repeatable.
+// Landscape is 1920x1080. A Short ("format": "short" in episode.json) is 1080x1920: draw inside K.safe there,
+// because YouTube's title and buttons cover the bottom and right. K.box8 is the content area in either shape.
+// Thumbnails (Studio.types.thumb*) are 1280x720, or 1080x1920 for a Short: Partner Program channels can upload a Short cover.
 // A scene drawer is fn(K, s): s.t = seconds into scene, s.p(i, d) = 0..1 progress since spoken line i began, s.d = scene data.
 const Studio = (() => {
   const cv = document.getElementById('c'), g = cv.getContext('2d'), types = {};
-  let C, L, E, T, W = 1920, H = 1080;
+  let C, L, E, T, W = 1920, H = 1080, V = false;
+  // conservative Shorts safe area (third-party guides to Google's template disagree; this avoids all of them)
+  const SAFE = { x: 60, y: 220, w: 840, h: 1280 }, LAND = { x: 100, y: 130, w: 1720, h: 760 };
   const clamp = x => Math.max(0, Math.min(1, x)), ease = x => 1 - (1 - clamp(x)) ** 3, lerp = (a, b, x) => a + (b - a) * x;
   const back = x => { x = clamp(x) - 1; return 1 + 2.4 * x ** 3 + 1.4 * x * x; };
   const K = {
-    g, clamp, ease, lerp, back, get L() { return L; }, W, H,
+    g, clamp, ease, lerp, back, get L() { return L; }, get W() { return W; }, get H() { return H; }, get vertical() { return V; },
+    get safe() { return V ? SAFE : LAND; },
     alpha(a, fn) { g.save(); g.globalAlpha *= clamp(a); fn(); g.restore(); },
     at(x, y, sc, rot, fn) { g.save(); g.translate(x, y); g.rotate(rot); g.scale(sc, sc); fn(); g.restore(); },
     box(x, y, w, h, r, fill, stroke, lw = 4) { g.beginPath(); g.roundRect(x, y, w, h, r); if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } },
@@ -23,30 +29,40 @@ const Studio = (() => {
     },
     chip(x, y, w, color, label) { const n = 6, p = w / (n + 1); for (let i = 1; i <= n; i++) { K.box(x - w/2 + i*p - w*.02, y - w*.6, w*.04, w*1.2, 3, L.muted); K.box(x - w*.6, y - w/2 + i*p - w*.02, w*1.2, w*.04, 3, L.muted); } K.box(x - w/2, y - w/2, w, w, w*.08, color); if (label) K.text(label, x, y + w*.09, { size: w*.26, align: 'center', color: L.bg, max: w*.9, maxLines: 1 }); },
     phone(x, y, h, fn) { const w = h * .5; K.box(x - w/2, y - h/2, w, h, h*.06, '#05070D', L.muted, 5); K.box(x - w/2 + h*.02, y - h/2 + h*.02, w - h*.04, h - h*.04, h*.045, L.panel); K.box(x - h*.05, y - h/2 + h*.035, h*.1, h*.018, 9, '#05070D'); fn?.(w, h); },
-    source(str) { K.text('Source: ' + str, 100, 1040, { size: 26, color: L.muted, weight: 400, max: 1700, maxLines: 1 }); },
+    source(str) { if (V) K.text('Source: ' + str, 60, 175, { size: 34, color: L.muted, weight: 400, max: 840, maxLines: 2 }); else K.text('Source: ' + str, 100, 1040, { size: 26, color: L.muted, weight: 400, max: 1700, maxLines: 1 }); },
   };
-  types.title = (K, s) => { const a = K.ease(s.t / .6); K.box(100, 400, 18 * a, 240, 9, L.accent); K.alpha(a, () => { const h = K.text(s.d.title, 160, 490, { size: 120, max: 1600, maxLines: 2 }); if (s.d.sub) K.text(s.d.sub, 160, 490 + h + 10, { size: 50, color: L.second, weight: 400 }); }); };
-  types.statement = (K, s) => s.d.parts.forEach((p, i, all) => K.alpha(s.p(p.line ?? i, .45), () => K.text(p.text, 960, 500 - (all.length - 1) * 80 + i * 170 + 40 * (1 - s.p(p.line ?? i, .45)), { size: p.size || 92, color: L[p.color || 'ink'], align: 'center', maxLines: 1 })));
-  types.counter = (K, s) => { const q = s.p(s.d.line || 0, 1.6), v = K.lerp(s.d.from || 0, s.d.to, q).toFixed(s.d.decimals || 0); K.text((s.d.prefix || '') + (+v).toLocaleString('en-IN', { minimumFractionDigits: s.d.decimals || 0 }) + (s.d.suffix || ''), 960, 560, { size: 320, align: 'center', color: L[s.d.color || 'accent'], maxLines: 1 }); K.alpha(q, () => K.text(s.d.label, 960, 690, { size: 54, align: 'center', weight: 400, max: 1400 })); };
-  types.bars = (K, s) => { const b = s.d.bars, m = s.d.max || Math.max(...b.map(x => x.value)); K.text(s.d.title, 100, 190, { size: 66, maxLines: 1 }); b.forEach((x, i) => { const y = 280 + i * (560 / b.length), h = 400 / b.length, q = s.p(x.line ?? 0, 1); K.text(x.label, 100, y + h * .66, { size: 46, max: 380, maxLines: 1 }); K.box(500, y, 1050, h, 12, L.panel); if (q > 0) K.box(500, y, 1050 * x.value / m * q, h, 12, L[x.color || 'second']); K.alpha(q, () => K.text(x.show, 1590, y + h * .68, { size: 58, max: 280, maxLines: 1 })); }); };
-  types.list = (K, s) => { K.text(s.d.title, 100, 200, { size: 76, maxLines: 1 }); s.d.items.forEach((x, i) => { const q = s.p(x.line ?? i, .5), y = 290 + i * 185; K.alpha(q, () => { K.box(100 - 60 * (1 - q), y, 1720, 155, 22, L.panel); K.box(100 - 60 * (1 - q), y, 16, 155, 8, L.accent); K.text(x.text, 165, y + 70, { size: 54, maxLines: 1 }); K.text(x.note || '', 165, y + 122, { size: 36, weight: 400, color: L.muted, maxLines: 1 }); }); }); };
+  // built-in scenes lay themselves out inside K.safe, so they work in both shapes
+  types.title = (K, s) => { const b = K.safe, a = K.ease(s.t / .6), y = b.y + b.h * .42, sz = Math.min(120, b.w * .13); K.box(b.x, y - sz * .9, 18 * a, sz * 2.2, 9, L.accent); K.alpha(a, () => { const h = K.text(s.d.title, b.x + 60, y, { size: sz, max: b.w - 80, maxLines: V ? 4 : 2 }); if (s.d.sub) K.text(s.d.sub, b.x + 60, y + h + 10, { size: sz * .42, color: L.second, weight: 400, max: b.w - 80 }); }); };
+  types.statement = (K, s) => { const b = K.safe, parts = s.d.parts, gap = V ? 230 : 170; parts.forEach((p, i) => { const q = s.p(p.line ?? i, .45); K.alpha(q, () => K.text(p.text, b.x + b.w / 2, b.y + b.h / 2 - (parts.length - 1) * gap / 2 + i * gap + 40 * (1 - q), { size: p.size || Math.min(92, b.w * .1), color: L[p.color || 'ink'], align: 'center', max: b.w, maxLines: V ? 2 : 1 })); }); };
+  types.counter = (K, s) => { const b = K.safe, cx = b.x + b.w / 2, cy = b.y + b.h * .55, q = s.p(s.d.line || 0, 1.6), v = K.lerp(s.d.from || 0, s.d.to, q).toFixed(s.d.decimals || 0); K.text((s.d.prefix || '') + (+v).toLocaleString('en-IN', { minimumFractionDigits: s.d.decimals || 0 }) + (s.d.suffix || ''), cx, cy, { size: Math.min(320, b.w * .3), align: 'center', color: L[s.d.color || 'accent'], max: b.w, maxLines: 1 }); K.alpha(q, () => K.text(s.d.label, cx, cy + 130, { size: 54, align: 'center', weight: 400, max: b.w * .85, maxLines: 3 })); };
+  types.bars = (K, s) => {
+    const b = K.safe, bars = s.d.bars, m = s.d.max || Math.max(...bars.map(x => x.value)); K.text(s.d.title, b.x, b.y + 60, { size: V ? 60 : 66, max: b.w, maxLines: V ? 3 : 1 });
+    const top = b.y + (V ? 260 : 150), step = (b.h - (V ? 300 : 170)) / bars.length, h = step * (V ? .4 : .7), lw = V ? 0 : 400, val = V ? 0 : 290, bw = b.w - lw - val;
+    bars.forEach((x, i) => { const y = top + i * step + (V ? step * .45 : 0), q = s.p(x.line ?? 0, 1);
+      K.text(x.label, b.x, V ? y - 20 : y + h * .66, { size: 46, max: V ? b.w * .65 : lw - 20, maxLines: 1 }); K.box(b.x + lw, y, bw, h, 12, L.panel); if (q > 0) K.box(b.x + lw, y, bw * x.value / m * q, h, 12, L[x.color || 'second']);
+      K.alpha(q, () => K.text(x.show, V ? b.x + b.w : b.x + lw + bw + 40, V ? y - 20 : y + h * .68, { size: 58, align: V ? 'right' : 'left', max: 280, maxLines: 1 })); }); };
+  types.list = (K, s) => { const b = K.safe, items = s.d.items, step = Math.min(V ? 210 : 185, (b.h - 240) / items.length), h = step - 30, top = V ? b.y + Math.max(0, (b.h - 200 - items.length * step) / 2) : b.y; K.text(s.d.title, b.x, top + 70, { size: 76, max: b.w, maxLines: V ? 2 : 1 });
+    // in a Short the title and items are centred as one block, so a short list does not leave the bottom half empty
+    items.forEach((x, i) => { const q = s.p(x.line ?? i, .5), y = top + (V ? 200 : 160) + i * step; K.alpha(q, () => { K.box(b.x - 60 * (1 - q), y, b.w, h, 22, L.panel); K.box(b.x - 60 * (1 - q), y, 16, h, 8, L.accent); K.text(x.text, b.x + 65, y + h * .45, { size: 54, max: b.w - 100, maxLines: 1 }); K.text(x.note || '', b.x + 65, y + h * .79, { size: 36, weight: 400, color: L.muted, max: b.w - 100, maxLines: 1 }); }); }); };
   const caption = t => {
     const l = T.scenes.flatMap(s => s.lines).find(l => t >= l.start && t < l.end); if (!l) return;
-    const w = l.text.split(' '), n = Math.ceil(w.length / 8), per = Math.ceil(w.length / n), parts = []; for (let i = 0; i < w.length; i += per) parts.push(w.slice(i, i + per).join(' '));
+    const w = l.text.split(' '), n = Math.ceil(w.length / (V ? 4 : 8)), per = Math.ceil(w.length / n), parts = []; for (let i = 0; i < w.length; i += per) parts.push(w.slice(i, i + per).join(' '));
     const total = parts.reduce((a, p) => a + p.length, 0); let pos = (t - l.start) / (l.end - l.start) * total, cur = parts.at(-1); for (const p of parts) { if (pos < p.length) { cur = p; break; } pos -= p.length; }
+    if (V) { g.font = `800 66px ${L.font}`; const cw = Math.min(840, g.measureText(cur).width + 50); K.box(480 - cw / 2, 1348, cw, 96, 20, 'rgba(0,0,0,.78)'); K.text(cur, 480, 1418, { size: 66, weight: 800, align: 'center', max: 800, maxLines: 1, color: L.ink }); return; }
     g.font = `600 44px ${L.font}`; const cw = g.measureText(cur).width + 60; K.box(960 - cw / 2, 918, cw, 74, 16, 'rgba(0,0,0,.72)'); K.text(cur, 960, 970, { size: 44, weight: 600, align: 'center', max: 1800, maxLines: 1 });
   };
   return {
     types, K,
-    load(o) { C = o.config; L = C.look; E = o.episode; T = o.timing; cv.width = C.video.width; cv.height = C.video.height; for (const s of E.scenes) if (!types[s.type]) throw new Error(`Unknown scene type "${s.type}" in ${s.id}`); },
-    thumb() { cv.width = 1280; cv.height = 720; g.setTransform(1280 / W, 0, 0, 720 / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H); types.thumb(K); return cv.toDataURL('image/jpeg', .92); },
+    load(o) { C = o.config; L = C.look; E = o.episode; T = o.timing; V = E.format === 'short'; [W, H] = V ? [1080, 1920] : [1920, 1080]; cv.width = V ? 1080 : C.video.width; cv.height = V ? 1920 : C.video.height; for (const s of E.scenes) if (!types[s.type]) throw new Error(`Unknown scene type "${s.type}" in ${s.id}`); },
+    thumb(name = 'thumb') { const [tw, th] = V ? [1080, 1920] : [1280, 720]; cv.width = tw; cv.height = th; g.setTransform(tw / W, 0, 0, th / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H); types[name](K); return cv.toDataURL('image/jpeg', .92); },
     frame(t) {
       let i = T.scenes.findIndex(s => t < s.end); if (i < 0) i = T.scenes.length - 1; const ts = T.scenes[i], d = E.scenes[i];
       g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H);
       g.fillStyle = 'rgba(255,255,255,.045)'; const o = t * 6 % 60; for (let x = -60 + o; x < W; x += 60) for (let y = 30; y < H; y += 60) g.fillRect(x, y, 3, 3);
       const s = { t: t - ts.start, dur: ts.end - ts.start, d, p: (n, dur = .5) => ts.lines[n] ? ease((t - ts.lines[n].start) / dur) : 0 };
-      const zoom = 1 + .015 * s.t / s.dur; K.at(960, 540, zoom, 0, () => { g.translate(-960, -540); types[d.type](K, s); });
+      const zoom = 1 + .015 * s.t / s.dur; K.at(W / 2, H / 2, zoom, 0, () => { g.translate(-W / 2, -H / 2); types[d.type](K, s); });
       if (d.source) K.source(d.source);
+      if (E.show_safe_area) { const b = K.safe; g.setLineDash([16, 12]); g.strokeStyle = '#FF00AA'; g.lineWidth = 4; g.strokeRect(b.x, b.y, b.w, b.h); g.setLineDash([]); }
       if (L.captions) caption(t);
       const wipe = clamp(s.t / .35); if (i && wipe < 1) { g.fillStyle = L.accent; g.fillRect(W * ease(wipe), 0, W, H); }
       g.fillStyle = L.accent; g.fillRect(0, H - 6, W * t / T.duration, 6);
