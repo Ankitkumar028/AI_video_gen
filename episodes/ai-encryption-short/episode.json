@@ -1,0 +1,33 @@
+{
+ "title": "Did AI Break UPI and WhatsApp?",
+ "format": "short",
+ "speed": 1.15,
+ "scenes": [
+  {"id":"hook","type":"forward","hold":0.3,"lines":[
+   {"text":"Viral forward: AI broke encryption. UPI and WhatsApp aren't safe.","say":"Viral forward: AI broke encryption. U P I and WhatsApp aren't safe."}]},
+  {"id":"nothacked","type":"shield","hold":0.3,"lines":[
+   {"text":"Stop. Your UPI and WhatsApp were not hacked.","say":"Stop. Your U P I and WhatsApp were not hacked."}]},
+  {"id":"realrisk","type":"fishhook","hold":0.3,"lines":[
+   {"text":"The real risk isn't AI. It's the scam that may follow this forward."}]},
+  {"id":"research","type":"papers","source":"The Register, 1 Dec 2026","hold":0.3,"lines":[
+   {"text":"What happened: AI company Anthropic published new research."}]},
+  {"id":"locks","type":"locks","source":"The Register, 1 Dec 2026; Notebookcheck, 30 Nov 2026","hold":0.3,"lines":[
+   {"text":"It was mostly about future, post-quantum encryption."},
+   {"text":"Experts saw no practical threat to today's banking or chat apps."}]},
+  {"id":"galactic","type":"galaxy","source":"Independent review quoted by The Register, 1 Dec 2026","hold":0.3,"lines":[
+   {"text":"Independent reviewers said it needs so much computing, they called it galactic."}]},
+  {"id":"job","type":"statement","hold":0.3,"parts":[
+   {"text":"Upgrading encryption","line":0},
+   {"text":"Companies' job","color":"second","line":0},
+   {"text":"Not yours","color":"accent","line":0}],"lines":[
+   {"text":"Upgrading encryption is the companies' job, not yours."}]},
+  {"id":"ignore","type":"stamps","hold":0.3,"lines":[
+   {"text":"Your job: ignore any \"security update\" app link, and any \"re-verify your account\" bank call."}]},
+  {"id":"otp","type":"call","hold":0.3,"lines":[
+   {"text":"Banks never ask for your OTP or UPI PIN on a call.","say":"Banks never ask for your O T P, or U P I PIN, on a call."}]},
+  {"id":"helpline","type":"helpline","source":"National Cyber Crime Helpline (I4C)","hold":0.3,"lines":[
+   {"text":"Lost money? Call 1930 right away, the cyber fraud helpline.","say":"Lost money? Call one nine three zero right away, the cyber fraud helpline."}]},
+  {"id":"loop","type":"forward","ending":true,"hold":0.6,"lines":[
+   {"text":"Now send this to the group where that forward came from."}]}
+ ]
+}

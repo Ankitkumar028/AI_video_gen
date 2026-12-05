@@ -1,0 +1,31 @@
+{
+ "title": "WhatsApp SIM Binding From January 1",
+ "format": "short",
+ "speed": 1.2,
+ "line_gap": 0.12,
+ "lead": 0.1,
+ "scenes": [
+  {"id":"hook","type":"calendar","hold":0.2,"lines":[
+   {"text":"From January 1, your WhatsApp could stop working."}]},
+  {"id":"rule","type":"simslot","source":"Dept of Telecom directions; Communications Today, 4 Dec 2026","hold":0.2,"lines":[
+   {"text":"New rule: no registered SIM in the phone, no WhatsApp. Telegram and Signal too."}]},
+  {"id":"who","type":"who","source":"Communications Today, 4 Dec 2026","hold":0.2,"lines":[
+   {"text":"Who gets hit? Tablets on Wi-Fi,","say":"Who gets hit? Tablets on wifi,"},
+   {"text":"parents using your number,"},
+   {"text":"and travellers on foreign SIMs."}]},
+  {"id":"check1","type":"checklist","from":0,"hold":0.2,"lines":[
+   {"text":"Before December 31, check three things."},
+   {"text":"One: your WhatsApp number's SIM is in that phone."}]},
+  {"id":"check2","type":"checklist","from":1,"hold":0.2,"lines":[
+   {"text":"Two: that SIM is active and recharged."},
+   {"text":"Three: back up your chats."}]},
+  {"id":"web","type":"laptop","source":"Communications Today, 4 Dec 2026","hold":0.2,"lines":[
+   {"text":"WhatsApp Web may log you out every six hours."}]},
+  {"id":"why","type":"abroad","hold":0.2,"lines":[
+   {"text":"Why? The government says scammers use Indian numbers long after the SIM leaves India."}]},
+  {"id":"next","type":"tests","source":"ThePrint, 2 Dec 2026; Communications Today, 4 Dec 2026","hold":0.2,"lines":[
+   {"text":"The government tests the apps next week, so details may still change."}]},
+  {"id":"share","type":"share","hold":0.6,"lines":[
+   {"text":"Send this to whoever uses WhatsApp on your number."}]}
+ ]
+}

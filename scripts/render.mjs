@@ -28,7 +28,10 @@ try {
   const i = process.argv.indexOf('--stills');
   if (process.argv.includes('--thumb')) {
     const out = path.join(ep, 'out'); fs.mkdirSync(out, { recursive: true });
-    fs.writeFileSync(path.join(out, 'thumbnail.jpg'), Buffer.from((await run('Studio.thumb()')).split(',')[1], 'base64')); console.log('thumbnail ->', path.join(out, 'thumbnail.jpg'));
+    for (const [n, t] of (await run('Object.keys(Studio.types).filter(k => /^thumb/.test(k))')).entries()) {
+      const f = path.join(out, n ? `thumbnail_${String.fromCharCode(97 + n)}.jpg` : 'thumbnail.jpg');
+      fs.writeFileSync(f, Buffer.from((await run(`Studio.thumb(${JSON.stringify(t)})`)).split(',')[1], 'base64')); console.log('thumbnail ->', f);
+    }
   } else if (i > 0) {
     const dir = path.join(ep, 'build/stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     const list = process.argv[i + 1] ? process.argv[i + 1].split(',').map(t => [`t_${t}`, +t]) : timing.scenes.map((s, n) => [`${String(n + 1).padStart(2, '0')}_${s.id}`, s.end - 0.7]);

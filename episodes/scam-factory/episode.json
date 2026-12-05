@@ -1,0 +1,2049 @@
+{
+ "title": "The Scam Factory",
+ "speed": 0.95,
+ "scenes": [
+  {
+   "id": "c0-01",
+   "type": "videocall",
+   "mode": "ring",
+   "lines": [
+    {
+     "text": "A phone rings in an Indian home."
+    }
+   ]
+  },
+  {
+   "id": "c0-02",
+   "type": "videocall",
+   "mode": "officer",
+   "lines": [
+    {
+     "text": "A man in a police uniform appears on a video call."
+    }
+   ]
+  },
+  {
+   "id": "c0-03",
+   "type": "idcard",
+   "lines": [
+    {
+     "text": "He says your Aadhaar number is linked to a money laundering case."
+    }
+   ]
+  },
+  {
+   "id": "c0-04",
+   "type": "room",
+   "lines": [
+    {
+     "text": "He says you are under \"digital arrest\". Keep your camera on. Tell no one."
+    }
+   ]
+  },
+  {
+   "id": "c0-05",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "What he doesn't say"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Here is what the man on the screen doesn't say."
+    }
+   ]
+  },
+  {
+   "id": "c0-06",
+   "type": "videocall",
+   "mode": "reveal",
+   "lines": [
+    {
+     "text": "He is not a police officer. He may not even be in India."
+    }
+   ]
+  },
+  {
+   "id": "c0-07",
+   "type": "compound",
+   "lines": [
+    {
+     "text": "And very often, he is Indian too."
+    },
+    {
+     "text": "A young graduate, held in a guarded building in Cambodia or Myanmar."
+    }
+   ]
+  },
+  {
+   "id": "c0-08",
+   "type": "videocall",
+   "mode": "split",
+   "lines": [
+    {
+     "text": "On many of these calls, both people are Indian. And both are victims."
+    }
+   ]
+  },
+  {
+   "id": "c0-09",
+   "type": "title",
+   "title": "The Scam Factory",
+   "sub": "How it finds its workers. How it finds you. How to stop it.",
+   "lines": [
+    {
+     "text": "This is the story of the scam factory."
+    },
+    {
+     "text": "How it finds its workers. How it finds you. And how to stop it."
+    }
+   ]
+  },
+  {
+   "id": "c0-10",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "The last chapter:"
+    },
+    {
+     "text": "what to tell your family",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Stay to the end. The last chapter is what to tell your family tonight."
+    }
+   ]
+  },
+  {
+   "id": "c1-01",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "August 2024"
+    },
+    {
+     "text": "Kozhikode, Kerala",
+     "color": "second",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "August 2024. Kozhikode, Kerala."
+    }
+   ],
+   "chap": "1 · The offer",
+   "lead": 0.6
+  },
+  {
+   "id": "c1-02",
+   "type": "salary",
+   "stage": 0,
+   "lines": [
+    {
+     "text": "A young man works as a relationship manager at a car showroom. He earns about 20,000 rupees a month."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-03",
+   "type": "offer",
+   "pay": "₹90,000 - 1 lakh / month",
+   "where": "Thailand",
+   "job": "Sales & advertising",
+   "lines": [
+    {
+     "text": "A neighbour tells him about a company in Thailand. It needs people for sales and advertising."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-04",
+   "type": "salary",
+   "stage": 1,
+   "lines": [
+    {
+     "text": "The pay: around 90,000 rupees to a lakh a month. Food and a room included."
+    },
+    {
+     "text": "Four times his salary, abroad, in an office job."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-05",
+   "type": "friends",
+   "n": 7,
+   "lines": [
+    {
+     "text": "His friends hear about it. Soon five young men from the same area want in."
+    },
+    {
+     "text": "Two more join on the way. Seven in all."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-06",
+   "type": "network",
+   "lines": [
+    {
+     "text": "This is how most of these offers arrive. Not from a stranger, but from someone you know."
+    },
+    {
+     "text": "A neighbour. A cousin. A friend of a friend who says he already works there."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-07",
+   "type": "ads",
+   "lines": [
+    {
+     "text": "Others come through ads on Telegram, Facebook and WhatsApp, for IT, data entry or digital marketing jobs."
+    },
+    {
+     "text": "The ads look real. Company profiles, testimonials, even video interviews."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-08",
+   "type": "pricetag",
+   "amount": "₹1-1.5 lakh",
+   "sub": "fee paid upfront, in some cases",
+   "lines": [
+    {
+     "text": "Some recruits pay the agent a fee upfront. ThePrint found cases of one to one and a half lakh rupees."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-09",
+   "type": "list",
+   "title": "Two tests",
+   "items": [
+    {
+     "text": "Typing speed"
+    },
+    {
+     "text": "English",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "For the seven from Kerala, there are two simple tests: typing speed, and English."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-10",
+   "type": "route",
+   "set": "kh",
+   "show": 1,
+   "lines": [
+    {
+     "text": "They pass. They book flights to Bangkok, believing the cost will be paid back from their first salary."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-11",
+   "type": "route",
+   "set": "kh",
+   "show": 1,
+   "warn": 1,
+   "lines": [
+    {
+     "text": "At Bangkok airport, the plan changes."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-12",
+   "type": "route",
+   "set": "kh",
+   "show": 2,
+   "lines": [
+    {
+     "text": "Their contact tells them: don't leave the airport. Fly on to Phnom Penh, in Cambodia."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-13",
+   "type": "route",
+   "set": "kh",
+   "show": 3,
+   "lines": [
+    {
+     "text": "From Phnom Penh, a car drives them for about eight hours, to a border town called Poipet."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-14",
+   "type": "quote",
+   "text": "If I had known the job was in Cambodia, I would not have gone.",
+   "who": "one of the seven, to reporters",
+   "lines": [
+    {
+     "text": "One of them later told reporters he would never have gone if he had known the job was in Cambodia."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-15",
+   "type": "pricetag",
+   "amount": "$2,800",
+   "sub": "paid to recruiters, per person delivered",
+   "lines": [
+    {
+     "text": "What he didn't know yet: for every one of them delivered, the recruiters were reportedly paid about 2,800 dollars."
+    },
+    {
+     "text": "That is more than two lakh rupees per person."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c1-16",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Not employees."
+    },
+    {
+     "text": "A product.",
+     "color": "danger",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "They were not employees. They were a product."
+    }
+   ]
+  },
+  {
+   "id": "c2-01",
+   "type": "compound",
+   "lines": [
+    {
+     "text": "The \"company accommodation\" is a high-rise inside a walled, guarded compound."
+    },
+    {
+     "text": "The bosses, the men later said, were Chinese men in their twenties and thirties."
+    }
+   ],
+   "chap": "2 · Inside the compound",
+   "lead": 0.6,
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-02",
+   "type": "passport",
+   "lines": [
+    {
+     "text": "Passports are taken away. Phones are allowed only at fixed hours."
+    },
+    {
+     "text": "Leaving the compound is not allowed."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-03",
+   "type": "script",
+   "lines": [
+    {
+     "text": "Then comes training. Three days of memorising a script, and practising it against senior callers."
+    },
+    {
+     "text": "On the first working day, they are handed the script for real."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-04",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Target:"
+    },
+    {
+     "text": "State Bank of India customers",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "It is aimed at customers of India's biggest bank, the State Bank of India."
+    }
+   ]
+  },
+  {
+   "id": "c2-05",
+   "type": "lines3",
+   "step": 0,
+   "lines": [
+    {
+     "text": "And it is not one call. It is three, run by three different people. The men called them lines."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-06",
+   "type": "lines3",
+   "step": 1,
+   "lines": [
+    {
+     "text": "Line one: a \"bank official\" calls. He says one lakh rupees is due on your SBI credit card.",
+     "say": "Line one: a \"bank official\" calls. He says one lakh rupees is due on your S B I credit card."
+    },
+    {
+     "text": "You say you don't have that card."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-07",
+   "type": "videocall",
+   "mode": "bank",
+   "lines": [
+    {
+     "text": "He sounds concerned. Someone must have misused your ID. You should file a police complaint."
+    },
+    {
+     "text": "And helpfully, he can connect you to the police right now, on a video call."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-08",
+   "type": "videocall",
+   "mode": "officer",
+   "lines": [
+    {
+     "text": "Line two: a \"police officer\" appears on screen."
+    },
+    {
+     "text": "Khaki uniform. A desk with files. A portrait of Mahatma Gandhi on the wall."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-09",
+   "type": "set",
+   "lines": [
+    {
+     "text": "The room is a set, built inside the compound to look like an Indian police station."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-10",
+   "type": "videocall",
+   "mode": "aiface",
+   "lines": [
+    {
+     "text": "In one case reported by The News Minute, the officer's face was altered with AI.",
+     "say": "In one case reported by The News Minute, the officer's face was altered with A I."
+    },
+    {
+     "text": "It was made to look like a real Mumbai police officer."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-11",
+   "type": "idcard",
+   "lines": [
+    {
+     "text": "The officer reads out your Aadhaar number. He says it is linked to a huge fraud case."
+    },
+    {
+     "text": "He asks for your bank statements, to \"check\" your involvement."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-12",
+   "type": "lines3",
+   "step": 3,
+   "lines": [
+    {
+     "text": "Line three: a senior officer takes over. He tells you that you are now under digital arrest."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-13",
+   "type": "room",
+   "lines": [
+    {
+     "text": "Stay alone in a room. Keep your camera and microphone on. Do not tell your family."
+    },
+    {
+     "text": "This can go on for hours, or days."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-14",
+   "type": "money",
+   "mode": "safe",
+   "lines": [
+    {
+     "text": "Then he offers a way out. Move your money to a \"safe account\" for verification, and you will be cleared."
+    },
+    {
+     "text": "The amount he asks for is set by what he saw in your bank statement."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-15",
+   "type": "money",
+   "mode": "mules",
+   "lines": [
+    {
+     "text": "The account is not safe. The money moves on, through accounts opened in other people's names."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-16",
+   "type": "bars",
+   "title": "What a caller earned per success",
+   "max": 5,
+   "bars": [
+    {
+     "label": "Each success",
+     "value": 1,
+     "show": "1%",
+     "line": 0
+    },
+    {
+     "label": "4-5 in a day",
+     "value": 2,
+     "show": "2%",
+     "line": 0,
+     "color": "accent"
+    },
+    {
+     "label": "Over ₹1 crore",
+     "value": 4,
+     "show": "4%",
+     "line": 0,
+     "color": "danger"
+    }
+   ],
+   "lines": [
+    {
+     "text": "The callers were paid a small commission on each success: one percent, rising to four percent for very big frauds."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c2-17",
+   "type": "clock",
+   "mode": "shift",
+   "hours": 13,
+   "lines": [
+    {
+     "text": "They worked thirteen hours a day, sometimes more."
+    },
+    {
+     "text": "Bad days meant punishment: writing lines a thousand times, standing for hours, and worse."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; The News Minute, 6 Dec 2024"
+  },
+  {
+   "id": "c3-01",
+   "type": "videocall",
+   "mode": "victim",
+   "lines": [
+    {
+     "text": "Now, the other side."
+    },
+    {
+     "text": "In India, these calls have a name the police use: digital arrest."
+    }
+   ],
+   "chap": "3 · The other end of the call",
+   "lead": 0.6,
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-02",
+   "type": "stat2",
+   "a": "1,23,672",
+   "al": "digital arrest complaints, 2024",
+   "b": "₹1,918 crore",
+   "bl": "lost in 2024",
+   "src": "I4C data via ThePrint",
+   "lines": [
+    {
+     "text": "In 2024, Indians filed about 1.2 lakh digital arrest complaints, according to Home Ministry data reported by ThePrint.",
+     "say": "In 2024, Indians filed about one point two lakh digital arrest complaints, according to Home Ministry data reported by ThePrint."
+    },
+    {
+     "text": "They lost about 1,900 crore rupees in that one year."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-03",
+   "type": "people",
+   "labels": [
+    "Doctors",
+    "Retired officers",
+    "Engineers"
+   ],
+   "lines": [
+    {
+     "text": "The victims were often older, educated, and careful. Doctors. Retired officers. Engineers."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-04",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "A typical call"
+    },
+    {
+     "text": "pieced together from reported cases",
+     "color": "muted",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Let's slow it down, and walk through a typical call from the victim's side, pieced together from reported cases."
+    }
+   ]
+  },
+  {
+   "id": "c3-05",
+   "type": "phonecall",
+   "time": "10:00 AM",
+   "lines": [
+    {
+     "text": "Imagine it is ten in the morning. A retired teacher gets a call about a credit card she never took."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-06",
+   "type": "videocall",
+   "mode": "officer",
+   "lines": [
+    {
+     "text": "Within an hour she is on a video call with a \"police officer\" from another city."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-07",
+   "type": "notice",
+   "lines": [
+    {
+     "text": "He sounds polite at first. Then he shows her a notice with her name, a case number and a seal."
+    },
+    {
+     "text": "He says there is a warrant. He says officers can come to her house today, unless she cooperates."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-08",
+   "type": "room",
+   "rules": 1,
+   "lines": [
+    {
+     "text": "Cooperating means staying on camera. If she needs the bathroom, she must ask."
+    },
+    {
+     "text": "Her phone must stay connected. If her son calls, she must not answer."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-09",
+   "type": "list",
+   "title": "Shared by evening",
+   "items": [
+    {
+     "text": "Bank balance",
+     "line": 0
+    },
+    {
+     "text": "Fixed deposits",
+     "line": 0
+    },
+    {
+     "text": "Mutual funds",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "By evening she has shared her bank balance, her fixed deposits, her mutual funds."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-10",
+   "type": "money",
+   "mode": "safe",
+   "lines": [
+    {
+     "text": "The next day, a \"senior officer\" explains how she can prove her innocence."
+    },
+    {
+     "text": "Transfer the money for verification. It will come back once she is cleared."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-11",
+   "type": "court",
+   "fake": 1,
+   "lines": [
+    {
+     "text": "In some cases the gangs even staged a fake court hearing on video, with a fake judge."
+    },
+    {
+     "text": "Scroll reported one case from August 2024."
+    },
+    {
+     "text": "A fake Chief Justice helped take seven crore rupees from one businessman."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-12",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "She believes she is"
+    },
+    {
+     "text": "protecting herself",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "The whole time, she believes she is protecting herself. That is the trick."
+    }
+   ]
+  },
+  {
+   "id": "c3-13",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Not stupidity."
+    },
+    {
+     "text": "Fear · Authority · Isolation",
+     "color": "danger"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Why does it work on smart people?"
+    },
+    {
+     "text": "Because the scam is not built on stupidity. It is built on fear, authority and isolation."
+    }
+   ]
+  },
+  {
+   "id": "c3-14",
+   "type": "triad",
+   "lines": [
+    {
+     "text": "Fear: you are told you are a suspect in a crime."
+    },
+    {
+     "text": "Authority: a uniform, an official-looking room, a forged notice with a seal."
+    },
+    {
+     "text": "Isolation: you are told not to speak to anyone, and the camera makes sure you don't."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-15",
+   "type": "teams",
+   "lines": [
+    {
+     "text": "A Home Ministry official told ThePrint the gangs have separate teams."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-16",
+   "type": "teams",
+   "from": 1,
+   "lines": [
+    {
+     "text": "One team collects data on people, from social media and leaked records."
+    },
+    {
+     "text": "Another team moves the money, through what police call mule accounts."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-17",
+   "type": "money",
+   "mode": "mules",
+   "lines": [
+    {
+     "text": "A mule account is a real bank account, often rented or bought from someone in India."
+    },
+    {
+     "text": "It is used to pass stolen money along."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-18",
+   "type": "money",
+   "mode": "layers",
+   "lines": [
+    {
+     "text": "The money hops through layer after layer of these accounts, faster than banks can freeze it."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-19",
+   "type": "clock",
+   "mode": "golden",
+   "lines": [
+    {
+     "text": "That is why the first hour after a fraud matters so much. Police call it the golden hour."
+    },
+    {
+     "text": "Report fast, and banks can sometimes freeze the money before it disappears."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-20",
+   "type": "bars",
+   "title": "Share of defrauded money blocked in time",
+   "max": 100,
+   "bars": [
+    {
+     "label": "2021",
+     "value": 6,
+     "show": "6%",
+     "line": 0
+    },
+    {
+     "label": "2026",
+     "value": 19,
+     "show": "19%",
+     "line": 1,
+     "color": "accent"
+    }
+   ],
+   "lines": [
+    {
+     "text": "In 2021, only about six percent of defrauded money was blocked in time, according to the officials ThePrint spoke to."
+    },
+    {
+     "text": "By 2026, that figure was about nineteen percent. Better. But it means most of the money is still gone."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-21",
+   "type": "iceberg",
+   "lines": [
+    {
+     "text": "And arresting the people at the edges barely slows the machine."
+    },
+    {
+     "text": "The same officials say arresting a few agents, mule account holders or internet calling providers hardly dents it."
+    },
+    {
+     "text": "The real factory, with its bosses and its money, is outside India's reach."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-22",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Awareness helped:"
+    },
+    {
+     "text": "complaints fell after 2024",
+     "color": "second",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Awareness campaigns did help. Complaints fell after 2024."
+    }
+   ]
+  },
+  {
+   "id": "c3-23",
+   "type": "stat2",
+   "a": "22,151",
+   "al": "complaints, 2026 to 27 Nov",
+   "b": "₹850 crore",
+   "bl": "lost so far this year",
+   "src": "MHA status report to the Supreme Court",
+   "lines": [
+    {
+     "text": "But this year, up to 27 November, the government told the Supreme Court about 22,000 complaints."
+    },
+    {
+     "text": "About 850 crore rupees lost."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c3-24",
+   "type": "compound",
+   "night": 1,
+   "lines": [
+    {
+     "text": "The factory is still running."
+    }
+   ],
+   "source": "ThePrint, 18 Feb 2026; Scroll, 11 Feb 2025; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c4-01",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Kerala was not"
+    },
+    {
+     "text": "the only door in",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Kerala was not the only door in."
+    }
+   ],
+   "chap": "4 · Myanmar",
+   "lead": 0.6
+  },
+  {
+   "id": "c4-02",
+   "type": "offer",
+   "pay": "₹65,000 / month",
+   "where": "Call centre",
+   "job": "Video interview: English test",
+   "lines": [
+    {
+     "text": "In 2024, three friends from Uttar Pradesh were offered call-centre jobs at 65,000 rupees a month."
+    },
+    {
+     "text": "They did video interviews to test their English."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-03",
+   "type": "route",
+   "set": "mm",
+   "show": 1,
+   "lines": [
+    {
+     "text": "One of them flew to Yangon, in Myanmar. Men in uniform picked him up in an SUV, with armed guards."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-04",
+   "type": "route",
+   "set": "mm",
+   "show": 2,
+   "lines": [
+    {
+     "text": "After a drive of about 24 hours, he reached a walled compound in Myawaddy, near the Thai border."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-05",
+   "type": "chat",
+   "intro": 1,
+   "lines": [
+    {
+     "text": "This compound ran a different scam, aimed at men in Europe and the Gulf."
+    },
+    {
+     "text": "The new workers were told to pose as women on WhatsApp."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-06",
+   "type": "chat",
+   "lines": [
+    {
+     "text": "First, friendly chat. Then photos of a rich lifestyle. Then a sad life story."
+    },
+    {
+     "text": "Then a small \"investment\" that pays back a little money, to build trust."
+    },
+    {
+     "text": "Then a senior scammer takes over and pushes the victim to invest much more."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-07",
+   "type": "choice",
+   "lines": [
+    {
+     "text": "When the young man refused to work, he was given a choice."
+    },
+    {
+     "text": "Pay 8,000 dollars to leave, or work here for a year and a half."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-08",
+   "type": "clock",
+   "mode": "shift",
+   "hours": 18,
+   "lines": [
+    {
+     "text": "Days ran up to eighteen hours."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-09",
+   "type": "pricetag",
+   "amount": "₹8 lakh",
+   "sub": "ransom paid by one family",
+   "lines": [
+    {
+     "text": "One friend's family paid about eight lakh rupees in ransom to get him out."
+    },
+    {
+     "text": "The other two had no such money."
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-10",
+   "type": "sold",
+   "lines": [
+    {
+     "text": "In July 2024, they were sold, with five other Indians, to another compound."
+    },
+    {
+     "text": "One survivor told ThePrint, about a different compound: \"We were sold.\""
+    }
+   ],
+   "source": "Scroll, 11 Feb 2025; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c4-11",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "In these places,"
+    },
+    {
+     "text": "a person has a price",
+     "color": "danger",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "In these places, a person has a price."
+    }
+   ]
+  },
+  {
+   "id": "c5-01",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "\"We want to quit.\""
+    },
+    {
+     "text": "The bosses said no.",
+     "color": "danger"
+    }
+   ],
+   "lines": [
+    {
+     "text": "Back in Poipet, the seven men from Kerala told their recruiters they wanted to quit."
+    },
+    {
+     "text": "The recruiters agreed. The bosses did not."
+    }
+   ],
+   "chap": "5 · Getting out",
+   "lead": 0.6
+  },
+  {
+   "id": "c5-02",
+   "type": "hall",
+   "lines": [
+    {
+     "text": "The men were made to stand in an empty hall, back to back, from morning to night."
+    },
+    {
+     "text": "Those who resisted were hurt."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-03",
+   "type": "pricetag",
+   "amount": "$2,800",
+   "sub": "each, to be let go: the same price paid for them",
+   "lines": [
+    {
+     "text": "They were told they could leave if each of them paid 2,800 dollars."
+    },
+    {
+     "text": "The same price the recruiters had been paid."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-04",
+   "type": "escape",
+   "step": 0,
+   "lines": [
+    {
+     "text": "Nobody could pay. So, the men were told, they would be moved to another company."
+    },
+    {
+     "text": "On the drive, they made a desperate deal."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-05",
+   "type": "escape",
+   "step": 1,
+   "lines": [
+    {
+     "text": "They convinced the driver, an outsider, to take them to the Indian embassy in Phnom Penh instead."
+    },
+    {
+     "text": "He agreed, for a fee."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-06",
+   "type": "plane",
+   "label": "Home by late October 2024",
+   "lines": [
+    {
+     "text": "The embassy took them in, and helped them fly home."
+    },
+    {
+     "text": "By late October 2024, they were back in Kerala."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-07",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "December 2024"
+    },
+    {
+     "text": "3 recruiters arrested in Kerala",
+     "color": "second",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "In December, three of their recruiters returned to Kerala too, and were arrested by Kerala police."
+    }
+   ]
+  },
+  {
+   "id": "c5-08",
+   "type": "region",
+   "focus": "mm",
+   "lines": [
+    {
+     "text": "In Myanmar, rescues have been harder, because armed groups control the border areas."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-09",
+   "type": "border",
+   "lines": [
+    {
+     "text": "In October 2025, Myanmar's military raided one of the biggest compounds, KK Park.",
+     "say": "In October 2025, Myanmar's military raided one of the biggest compounds, K K Park."
+    },
+    {
+     "text": "More than 1,500 people fled across the river into Thailand. Local reports said about 465 of them were Indian."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c5-10",
+   "type": "plane",
+   "label": "270 flown home, 6 Nov 2025",
+   "n": 270,
+   "lines": [
+    {
+     "text": "On 6 November 2025, Indian Air Force planes flew 270 of them home."
+    }
+   ],
+   "source": "Scroll; The News Minute; ThePrint, 9 Nov 2025"
+  },
+  {
+   "id": "c6-01",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "How many"
+    },
+    {
+     "text": "Indians?",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "So how many Indians have been inside these places?"
+    }
+   ],
+   "chap": "6 · How big is this?",
+   "lead": 0.6
+  },
+  {
+   "id": "c6-02",
+   "type": "dots",
+   "stage": 0,
+   "lines": [
+    {
+     "text": "In February 2026, the government told Parliament it had rescued 6,998 Indians."
+    },
+    {
+     "text": "They came from scam centres in Cambodia, Laos and Myanmar, between 2022 and 2025."
+    }
+   ],
+   "source": "Scroll, 6 Feb 2026; ThePrint, 9 Nov 2025; Scroll, 17 May 2026"
+  },
+  {
+   "id": "c6-02b",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Still stranded?"
+    },
+    {
+     "text": "\"Not known.\"",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "And it admitted the exact number still stranded is not known."
+    }
+   ]
+  },
+  {
+   "id": "c6-03",
+   "type": "dots",
+   "stage": 1,
+   "lines": [
+    {
+     "text": "Security sources told ThePrint something more worrying."
+    },
+    {
+     "text": "About 29,000 Indians who went to the region on tourist visas, between 2022 and mid-2024, never came back."
+    }
+   ],
+   "source": "Scroll, 6 Feb 2026; ThePrint, 9 Nov 2025; Scroll, 17 May 2026"
+  },
+  {
+   "id": "c6-03b",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "An estimate."
+    },
+    {
+     "text": "But a big gap.",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "That figure is an estimate, from unnamed officials. But it shows the gap between those rescued and those who left."
+    }
+   ]
+  },
+  {
+   "id": "c6-04",
+   "type": "dots",
+   "stage": 2,
+   "lines": [
+    {
+     "text": "And Indians are a small share."
+    },
+    {
+     "text": "In 2023, the UN human rights office gave an estimate.",
+     "say": "In 2023, the U N human rights office gave an estimate."
+    },
+    {
+     "text": "Up to 2.2 lakh people could be held in scam centres in Cambodia and Myanmar alone.",
+     "say": "Up to two point two lakh people could be held in scam centres in Cambodia and Myanmar alone."
+    }
+   ],
+   "source": "Scroll, 6 Feb 2026; ThePrint, 9 Nov 2025; Scroll, 17 May 2026"
+  },
+  {
+   "id": "c6-05",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "The supply chain"
+    },
+    {
+     "text": "starts at home",
+     "color": "danger",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "The supply chain starts at home."
+    }
+   ]
+  },
+  {
+   "id": "c6-06a",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "NIA, May 2026:"
+    },
+    {
+     "text": "5 people charged",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "In May 2026, India's National Investigation Agency charged five people in one trafficking case."
+    }
+   ]
+  },
+  {
+   "id": "c6-06",
+   "type": "chain",
+   "lines": [
+    {
+     "text": "It alleges the main accused charged 2,000 to 3,000 dollars for each person sent to scam companies in Cambodia."
+    },
+    {
+     "text": "He worked through sub-agents and travel agents in India, the agency says."
+    }
+   ],
+   "source": "Scroll, 6 Feb 2026; ThePrint, 9 Nov 2025; Scroll, 17 May 2026"
+  },
+  {
+   "id": "c6-07",
+   "type": "chain",
+   "simple": 1,
+   "lines": [
+    {
+     "text": "A job ad, a friend's word, a visa, a ticket. That is all it takes."
+    }
+   ],
+   "source": "Scroll, 6 Feb 2026; ThePrint, 9 Nov 2025; Scroll, 17 May 2026"
+  },
+  {
+   "id": "c6b-01",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Who owns"
+    },
+    {
+     "text": "these buildings?",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "So who owns these buildings?"
+    }
+   ],
+   "chap": "7 · Who runs the factory?",
+   "lead": 0.6
+  },
+  {
+   "id": "c6b-02",
+   "type": "floor",
+   "lines": [
+    {
+     "text": "The workers' accounts describe the same picture again and again."
+    },
+    {
+     "text": "Chinese-speaking bosses, armed guards, and floors full of callers from many countries."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-03",
+   "type": "region",
+   "lines": [
+    {
+     "text": "In Myanmar, the compounds sit in border areas controlled by armed groups, where the national government has little reach."
+    },
+    {
+     "text": "In Cambodia, many grew out of casinos and special economic zones near the borders with Thailand and Vietnam."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-03b",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Weak policing."
+    },
+    {
+     "text": "Easy borders.",
+     "line": 0
+    },
+    {
+     "text": "Fast internet.",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Why there? Weak policing, easy borders, and fast internet."
+    }
+   ]
+  },
+  {
+   "id": "c6b-04",
+   "type": "counter",
+   "to": 12.5,
+   "decimals": 1,
+   "prefix": "$",
+   "suffix": " billion",
+   "label": "a year, estimated (USIP 2024, via The News Minute)",
+   "color": "danger",
+   "lines": [
+    {
+     "text": "A US Institute of Peace report in 2024, cited by The News Minute, gave an estimate."
+    },
+    {
+     "text": "Cambodia's scam industry could earn more than 12.5 billion dollars a year.",
+     "say": "Cambodia's scam industry could earn more than twelve point five billion dollars a year."
+    },
+    {
+     "text": "That would be about half of the country's formal economy."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-05",
+   "type": "people",
+   "labels": [
+    "Smartphones",
+    "New to digital banking",
+    "Hundreds of millions"
+   ],
+   "india": 1,
+   "lines": [
+    {
+     "text": "And India is a big market. Hundreds of millions of people, on smartphones, many new to digital banking."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-06",
+   "type": "set",
+   "lines": [
+    {
+     "text": "So the factories build sets that look like Indian police stations, and hire people who speak Indian languages."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-07",
+   "type": "simflow",
+   "lines": [
+    {
+     "text": "The calls arrive on Indian numbers, through internet calling services and Indian WhatsApp accounts."
+    },
+    {
+     "text": "The government says some of those accounts stay active long after the Indian SIM has left the country."
+    }
+   ],
+   "source": "Scroll; The News Minute; Communications Today, 4 Dec 2026"
+  },
+  {
+   "id": "c6b-08",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "SIM binding"
+    },
+    {
+     "text": "from 1 January 2027",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "That is one reason behind India's new SIM-binding rule for WhatsApp and Telegram, starting on 1 January 2027."
+    }
+   ]
+  },
+  {
+   "id": "c7-01",
+   "type": "court",
+   "mode": "extradite",
+   "lines": [
+    {
+     "text": "In late 2025, the pressure finally came."
+    },
+    {
+     "text": "The United States indicted, and China later extradited, a China-born businessman accused of running scam compounds."
+    }
+   ],
+   "chap": "8 · The crackdown",
+   "lead": 0.6,
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-02",
+   "type": "raid",
+   "n": 190,
+   "d": "11,000",
+   "when": "Feb 2026",
+   "lines": [
+    {
+     "text": "Cambodia began raiding."
+    },
+    {
+     "text": "By February 2026, Cambodia said it had sealed about 190 sites and deported 11,000 workers."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-03",
+   "type": "set",
+   "seal": 1,
+   "lines": [
+    {
+     "text": "Reporters on a government tour found fake police stations from several countries inside one compound. One was Indian."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-04",
+   "type": "raid",
+   "n": 700,
+   "d": "58,266",
+   "when": "Aug 2026",
+   "lines": [
+    {
+     "text": "By August 2026, the government said it had closed more than 700 scam centres in a year."
+    },
+    {
+     "text": "It had deported more than 58,000 foreigners."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-05",
+   "type": "spread",
+   "lines": [
+    {
+     "text": "But it also admitted something important."
+    },
+    {
+     "text": "The gangs are breaking into smaller groups, hiding in guesthouses, apartments, even cafes."
+    },
+    {
+     "text": "The factory is not closing. It is spreading out."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-06",
+   "type": "court",
+   "mode": "sc",
+   "lines": [
+    {
+     "text": "In India, the Supreme Court has taken up the problem itself."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-07",
+   "type": "bankhold",
+   "lines": [
+    {
+     "text": "In August 2026, it gave the Reserve Bank four weeks to set rules."
+    },
+    {
+     "text": "Banks must be able to quickly hold money linked to these frauds."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-08",
+   "type": "counter",
+   "to": 36290,
+   "label": "cases where money was restored (Supreme Court, Aug 2026)",
+   "color": "second",
+   "lines": [
+    {
+     "text": "So far, money has been restored in about 36,000 cases."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-09",
+   "type": "bankhold",
+   "ai": 1,
+   "lines": [
+    {
+     "text": "And in November, the RBI told banks to use AI to spot mule accounts, and to freeze suspicious money faster.",
+     "say": "And in November, the R B I told banks to use A I to spot mule accounts, and to freeze suspicious money faster."
+    }
+   ],
+   "source": "Reuters via NST, 11 Feb 2026; Euronews/AFP, 28 Aug 2026; LiveLaw, 4 Aug 2026; The420, 1 Dec 2026"
+  },
+  {
+   "id": "c7-10",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Enough?"
+    },
+    {
+     "text": "Nobody knows yet",
+     "color": "muted",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "Whether it is enough, nobody knows yet. But the system is finally moving."
+    }
+   ]
+  },
+  {
+   "id": "c8-01",
+   "type": "rule",
+   "n": 0,
+   "text": "For your parents",
+   "lines": [
+    {
+     "text": "Here is what you can actually do. Share these with the people you love, especially your parents."
+    }
+   ],
+   "chap": "9 · What to tell your family",
+   "lead": 0.6
+  },
+  {
+   "id": "c8-02",
+   "type": "rule",
+   "n": 1,
+   "text": "There is no \"digital arrest\"",
+   "note": "No officer arrests anyone on a video call",
+   "lines": [
+    {
+     "text": "One. There is no such thing as a digital arrest in Indian law."
+    },
+    {
+     "text": "No police officer, CBI officer or judge will arrest you on a video call.",
+     "say": "No police officer, C B I officer or judge will arrest you on a video call."
+    }
+   ]
+  },
+  {
+   "id": "c8-03",
+   "type": "rule",
+   "n": 2,
+   "text": "Hang up. Call back yourself",
+   "note": "On a number you find, not one they give",
+   "lines": [
+    {
+     "text": "Two. If someone says you are under investigation, hang up."
+    },
+    {
+     "text": "Then call the agency yourself, on a number you find, not one they give you."
+    }
+   ]
+  },
+  {
+   "id": "c8-04",
+   "type": "rule",
+   "n": 3,
+   "text": "No \"safe account\". Ever.",
+   "lines": [
+    {
+     "text": "Three. No agency will ever ask you to move money to a \"safe account\". Ever."
+    }
+   ]
+  },
+  {
+   "id": "c8-05",
+   "type": "rule",
+   "n": 4,
+   "text": "Call 1930 within the hour",
+   "note": "or cybercrime.gov.in",
+   "lines": [
+    {
+     "text": "Four. If money is gone, call 1930 immediately, or report at cybercrime.gov.in. The first hour matters.",
+     "say": "Four. If money is gone, call one nine three zero immediately, or report at cybercrime.gov.in. The first hour matters."
+    }
+   ]
+  },
+  {
+   "id": "c8-06",
+   "type": "family",
+   "lines": [
+    {
+     "text": "How do you say this to your parents without scaring them?"
+    },
+    {
+     "text": "Don't lecture. Tell them a story, like the one in this video."
+    }
+   ]
+  },
+  {
+   "id": "c8-07",
+   "type": "family",
+   "rule": 1,
+   "lines": [
+    {
+     "text": "Agree on one simple family rule."
+    },
+    {
+     "text": "If anyone official calls about a case, we hang up and call each other first."
+    }
+   ]
+  },
+  {
+   "id": "c8-08",
+   "type": "family",
+   "code": 1,
+   "lines": [
+    {
+     "text": "Some families agree on a code word, so a real emergency call can be checked in seconds."
+    }
+   ]
+  },
+  {
+   "id": "c8-09",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Being targeted is"
+    },
+    {
+     "text": "not their fault",
+     "color": "second",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "And tell them: being targeted is not their fault. These gangs fool doctors, judges and engineers every day."
+    }
+   ]
+  },
+  {
+   "id": "c8-10",
+   "type": "rule",
+   "n": 0,
+   "text": "For the young people",
+   "lines": [
+    {
+     "text": "And for the young people in your family:"
+    }
+   ]
+  },
+  {
+   "id": "c8-11",
+   "type": "rule",
+   "n": 5,
+   "text": "4x salary for simple work?",
+   "note": "A warning sign",
+   "lines": [
+    {
+     "text": "Five. A job abroad that pays four times your salary, for simple work, is a warning sign."
+    }
+   ]
+  },
+  {
+   "id": "c8-12",
+   "type": "rule",
+   "n": 6,
+   "text": "Country changes at the airport?",
+   "note": "Stop. Do not board.",
+   "lines": [
+    {
+     "text": "Six. If the country changes at the airport, stop. Do not get on the next flight."
+    }
+   ]
+  },
+  {
+   "id": "c8-13",
+   "type": "rule",
+   "n": 7,
+   "text": "Registered agent only",
+   "note": "And tell the Indian embassy",
+   "lines": [
+    {
+     "text": "Seven. Before taking any overseas job, check that the agent is registered with the government."
+    },
+    {
+     "text": "And tell the Indian embassy where you are going."
+    }
+   ]
+  },
+  {
+   "id": "c8-14",
+   "type": "rule",
+   "n": 8,
+   "text": "Never rent out your account or SIM",
+   "note": "The name on the account is who police find",
+   "lines": [
+    {
+     "text": "Eight. Never rent out or sell your bank account or SIM card, for any amount."
+    },
+    {
+     "text": "Mule accounts keep the factory running."
+    },
+    {
+     "text": "And the person whose name is on the account is the one police find first."
+    }
+   ]
+  },
+  {
+   "id": "c8-15",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "So,"
+    },
+    {
+     "text": "to recap",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "So, to recap."
+    }
+   ]
+  },
+  {
+   "id": "c8-16",
+   "type": "list",
+   "title": "Digital arrest",
+   "items": [
+    {
+     "text": "Not real",
+     "line": 0
+    },
+    {
+     "text": "Hang up, call back, never pay",
+     "line": 1
+    },
+    {
+     "text": "1930, fast",
+     "line": 1
+    }
+   ],
+   "lines": [
+    {
+     "text": "A digital arrest is not real."
+    },
+    {
+     "text": "Hang up, call back on a real number, never move money to a safe account, and call 1930 fast.",
+     "say": "Hang up, call back on a real number, never move money to a safe account, and call one nine three zero fast."
+    }
+   ]
+  },
+  {
+   "id": "c8-17",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "A job that changes country"
+    },
+    {
+     "text": "at the airport is not a job",
+     "color": "danger",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "A dream job abroad that changes country at the airport is not a job."
+    }
+   ]
+  },
+  {
+   "id": "c8-18",
+   "type": "videocall",
+   "mode": "split",
+   "end": 1,
+   "lines": [
+    {
+     "text": "The man on that video call may be a victim too."
+    },
+    {
+     "text": "But the only call that can break this chain is the one you hang up."
+    }
+   ]
+  },
+  {
+   "id": "c8-19",
+   "type": "statement",
+   "parts": [
+    {
+     "text": "Send this to one person"
+    },
+    {
+     "text": "who would pick up that call",
+     "color": "accent",
+     "line": 0
+    }
+   ],
+   "lines": [
+    {
+     "text": "If this helped, send it to one person who would pick up that call."
+    }
+   ]
+  }
+ ]
+}

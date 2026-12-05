@@ -1,14 +1,17 @@
 """Check episodes/<name>/seo.json and, if nothing fails, write a paste-ready upload.md.
 usage: .venv/Scripts/python scripts/seo.py episodes/<name> [--write]
 Chapters name a scene id; their times come from build/timing.json.
+A Short ("format": "short" in episode.json) has no chapters, and only Partner Program channels can upload its cover, so those checks are skipped.
 """
 import json, re, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
 
 ep = Path(sys.argv[1]).resolve(); s = json.loads((ep / 'seo.json').read_text('utf-8')); bad, warn = [], []
+short = json.loads((ep / 'episode.json').read_text('utf-8')).get('format') == 'short'
 timing = ep / 'build/timing.json'; chapters = ''
-if timing.exists():
+if short: pass
+elif timing.exists():
     T = json.loads(timing.read_text('utf-8')); at = {x['id']: x['start'] for x in T['scenes']}; times = []
     for c in s.get('chapters', []):
         if c['scene'] not in at: bad.append(f"chapter scene not found: {c['scene']}"); continue
@@ -35,7 +38,12 @@ if re.search(r'(?im)^tags?:', desc): bad.append('tags belong in the tags box, no
 tags = ', '.join(s.get('tags', []))
 if len(tags) > 500: bad.append(f'tags are {len(tags)} characters (limit 500)')
 if len(s.get('hashtags', [])) > 3: warn.append('more than 3 hashtags: keep the best 3')
-if len(s.get('thumbnail_text', '').split()) > 6: warn.append('thumbnail text is over 6 words')
+if short:
+    if s.get('chapters'): warn.append('Shorts do not show chapters: remove them')
+else:
+    if len(s.get('thumbnail_text', '').split()) > 3: warn.append('thumbnail text is over 3 words: one big object plus 3 words or fewer reads best on a phone')
+    thumbs = list((ep / 'out').glob('thumbnail*.jpg')) if (ep / 'out').exists() else []
+    if len(thumbs) < 2: warn.append(f'{len(thumbs)} thumbnail(s) in out/: make 2 or 3 different ideas for Test & Compare')
 if not s.get('promise'): bad.append('"promise" is empty: say what the title promises and where the video delivers it')
 for x in bad: print('FAIL ', x)
 for x in warn: print('check', x)
@@ -43,6 +51,6 @@ print(f"{len(bad)} failed, {len(warn)} to check; title {len(s['titles'][0])}/100
 if bad: sys.exit(1)
 if '--write' in sys.argv:
     b = lambda x: f'```text\n{x}\n```\n'
-    (ep / 'upload.md').write_text('# Upload kit\n\nFiles: `out/` video and thumbnail, `build/captions.srt` (upload as "With timing").\n\n## Title (paste one only)\n' + '\n'.join(b(t) for t in s['titles'])
+    (ep / 'upload.md').write_text('# Upload kit\n\nFiles: ' + ('`out/` video; cover: upload `out/thumbnail*.jpg` in YouTube Studio if the channel is in the Partner Program, otherwise pick a frame in the YouTube app' if short else '`out/` video and thumbnail') + ', `build/captions.srt` (upload as "With timing").\n\n## Title (paste one only)\n' + '\n'.join(b(t) for t in s['titles'])
         + '\n## Description\n' + b(desc) + '\n## Tags box\n' + b(tags) + '\n## Settings\n' + '\n'.join(f'- {k}: {v}' for k, v in s.get('settings', {}).items())
         + '\n\n## Pinned comment\n' + b(s.get('pinned_comment', '')), 'utf-8', newline='\n'); print('wrote', ep / 'upload.md')

@@ -6,12 +6,12 @@ description: Researches whether a video topic is worth making for this channel b
 Output: `research/<date>.json` (private, not committed), a ranked table, and one recommendation. Read `studio.config.json` and, if it exists, `analytics/learnings.md` first.
 
 ## 1. Candidates
-List 5 to 8 topics using `../ai-video-studio/references/topics.md`. Treat the same topic in English and in Hindi/Hinglish as two candidates: demand and competition differ.
+List 5 to 8 topics using `../ai-video-studio/references/topics.md`. Treat the same topic in English and in Hindi/Hinglish as two candidates: demand and competition differ. For Hindi or Hinglish, ask the user before planning on their own voice: the stock Kokoro Hindi voices are graded C (https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md). Never assume they will record; if they won't, play them AI samples, or score the English version instead.
 
 ## 2. Evidence, best source first
 1. **YouTube Studio (ask the user).** Studio > Analytics > Trends or Research (names vary by account): for each query, search volume (low/medium/high) and whether it is marked a content gap. Ask for a screenshot or pasted text. The levels are relative, not search counts.
 2. **Web search:** news dates, Google Trends direction, and coverage in both languages.
-3. **YouTube results:** ask the user to paste a results page, or at their request view a few ordinary pages. Note 8 to 15 relevant videos per topic by hand: title, views, age in days, subscribers (open the channel; leave `null` if unseen), language, and `same_angle`.
+3. **YouTube results:** ask the user to paste a results page, or at their request view a few ordinary pages. Include the Shorts shelf. Note 8 to 15 relevant videos per topic by hand: title, views, age in days, subscribers (open the channel; leave `null` if unseen), language, and `same_angle`.
 
 Never run a scraper, bulk-collect pages or read YouTube's hidden page data, and do not feed YouTube Data API results into the scorer. As summarised on 3 Dec 2026, YouTube's API policies prohibit scraping, cross-channel aggregation and derived metrics: https://developers.google.com/youtube/terms/developer-policies (recheck before adding any API use).
 
@@ -27,7 +27,7 @@ Never run a scraper, bulk-collect pages or read YouTube's hidden page data, and 
 Never fill a gap with a guess. Missing data lowers the verdict on purpose.
 
 ## 4. Find the opening
-For the top 2, write what existing videos leave out: a question in comments, an outdated fact, a missing Indian example, a language, a length, or a test nobody ran. Without a one-sentence answer to "why watch ours instead?", change the angle.
+For the top 2, open 3 or more small channels to fill in `subs`: this is the proof score, the most important number. Then write what existing videos leave out: a question in comments, an outdated fact, a missing Indian example, a language, a length, or a test nobody ran. Without a one-sentence answer to "why watch ours instead?", change the angle.
 
 ## 5. Hand off
 After the user picks, write `episodes/<slug>/brief.md` (private, not committed): topic, language, viewer, the question they have, primary query and 3 to 5 related ones, scores and missing data, the opening, format (long or Short), closest competitors. The SEO, recommendation and studio skills all start from it. Give no view forecast without saying it is a judgement and what it is based on.
