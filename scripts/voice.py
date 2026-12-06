@@ -6,6 +6,7 @@ Own voice, either way (wav, mp3 or m4a):
   the pauses are found and used as line boundaries, so check the printed timings.
 - one recording per scene: episodes/<name>/vo/<scene id>.m4a. Line timings inside it are estimated from text length.
 AI voice speed and pauses can be set per episode with "speed", "line_gap" and "lead" in episode.json (a Short reads faster, with shorter pauses).
+An episode can use another AI voice with "voice": {"name": "hm_omega", "lang": "hi"} in episode.json (Hindi voices: hf_alpha, hf_beta, hm_omega, hm_psi).
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -18,6 +19,7 @@ cfg = json.loads((ROOT / 'studio.config.json').read_text('utf-8'))
 V, A = cfg['voice'], cfg['audio']
 ep = Path(sys.argv[1]).resolve()
 data = json.loads((ep / 'episode.json').read_text('utf-8'))
+V = {**V, **data.get('voice', {})}  # an episode may use its own AI voice, e.g. {"name": "hm_omega", "lang": "hi"}
 build = ep / 'build'; build.mkdir(exist_ok=True)
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 _k = None
