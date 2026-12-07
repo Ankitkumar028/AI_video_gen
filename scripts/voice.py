@@ -7,6 +7,12 @@ Own voice, either way (wav, mp3 or m4a):
 - one recording per scene: episodes/<name>/vo/<scene id>.m4a. Line timings inside it are estimated from text length.
 AI voice speed and pauses can be set per episode with "speed", "line_gap" and "lead" in episode.json (a Short reads faster, with shorter pauses).
 An episode can use another AI voice with "voice": {"name": "hm_omega", "lang": "hi"} in episode.json (Hindi voices: hf_alpha, hf_beta, hm_omega, hm_psi).
+Voice modulation (AI voice):
+- episode "voice": {"pitch": 0.94} lowers the narrator without slowing it; "room": true adds a little echo.
+- per line: "speed" (slow, low lines for tension; quicker for relief), "pause" (silence in seconds before the line, e.g. before a reveal),
+  "voice" (a second speaker, e.g. the scammer), "fx": "phone" (sounds like a phone call).
+Sound design: "style": {"score": "suspense"} replaces the soft bed with a low drone. Per scene: "bed" (0-1 drone level), "silence": true,
+"pulse": true (heartbeat), "tick": true (clock), and "hits" (see engine/stage.js) for booms, pings, bank-debit tones, risers, phone rings and more.
 """
 import json, subprocess, sys
 from pathlib import Path
@@ -24,14 +30,28 @@ build = ep / 'build'; build.mkdir(exist_ok=True)
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 _k = None
 
-def speak(text):
+def speak(text, l=None):
     global _k
+    l = l or {}
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(str(ROOT / 'models/kokoro-v1.0.onnx'), str(ROOT / 'models/voices-v1.0.bin'))
-    a, sr = _k.create(text, voice=V['name'], speed=data.get('speed', V['speed']), lang=V['lang'])
+    a, sr = _k.create(text, voice=l.get('voice', V['name']), speed=l.get('speed', data.get('speed', V['speed'])), lang=l.get('lang', V['lang']))
     assert sr == SR
-    return np.asarray(a, np.float32).ravel()
+    return ffx(np.asarray(a, np.float32).ravel(), line_fx(l))
+
+def ffx(a, chain):
+    if not chain: return a
+    r = subprocess.run([FF, '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', chain, '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'],
+                       input=a.tobytes(), capture_output=True, check=True).stdout
+    return np.frombuffer(r, np.float32).copy()
+
+def line_fx(l):
+    c, p = [], l.get('pitch', None if 'voice' in l else V.get('pitch'))  # the narrator's pitch, unless a second speaker
+    if p and p != 1: c.append(f'asetrate={int(SR * p)},aresample={SR},atempo={1 / p:.4f}')
+    if l.get('fx') == 'phone': c += ['highpass=f=320', 'lowpass=f=3300', 'acompressor=threshold=0.08:ratio=6:makeup=4']
+    elif V.get('room'): c.append('aecho=0.8:0.6:45|90:0.14|0.08')
+    return ','.join(c)
 
 def load(name):
     for ext in ('wav', 'mp3', 'm4a'):
@@ -117,14 +137,16 @@ for s in data['scenes']:
         add(rec)
     else:
         for l in s['lines']:
-            a = speak(l.get('say', l['text'])); b = t; add(a)
+            if l.get('pause'): gap(l['pause'])
+            a = speak(l.get('say', l['text']), l); b = t; add(a)
             lines.append({'text': l['text'], 'start': b, 'end': t}); gap(data.get('line_gap', V['line_gap']))
     gap(s.get('hold', V['scene_gap']))
     scenes.append({'id': s['id'], 'start': start, 'end': t, 'lines': lines})
     print(f"{s['id']:<14}{start:7.2f} - {t:7.2f}  {'own voice' if rec is not None else V['name']}", flush=True)
 
 vo = np.concatenate(chunks); N = len(vo); mix = vo.copy()
-if A['music']:  # original soft bed: slow minor chords, a low pulse, a whoosh on every scene change
+ST = data.get('style', {})
+if A['music'] and ST.get('score') != 'suspense':  # original soft bed: slow minor chords, a low pulse, a whoosh on every scene change
     x = np.arange(N) / SR; bed = np.zeros(N); L = 8.0
     chords = [(110, 164.8, 220, 261.6), (87.3, 130.8, 220, 261.6), (98, 146.8, 196, 246.9), (82.4, 123.5, 196, 246.9)]
     for i in range(int(N / SR / L) + 1):
@@ -141,6 +163,15 @@ if A['music']:  # original soft bed: slow minor chords, a low pulse, a whoosh on
     duck = 1 - .45 * np.clip(level / .05, 0, 1)
     fade = np.clip(x / 1, 0, 1) * np.clip((N / SR - x) / 2, 0, 1)
     mix = vo + (bed * duck * fade * A['music_gain']).astype(np.float32)
+if ST.get('score') == 'suspense' and data['scenes']:  # drone, heartbeat, ticks and effects from scripts/sound.py
+    import sound
+    CUTFX = {'whip': 'whoosh', 'zoom': 'whoosh', 'glitch': 'glitch', 'flash': 'boom'}
+    hits = [(ts['start'] + .05, CUTFX[d.get('cut', ST.get('cut'))]) for k, (ts, d) in enumerate(zip(scenes, data['scenes'])) if k and d.get('cut', ST.get('cut')) in CUTFX]
+    for ts, d in zip(scenes, data['scenes']):
+        for h in d.get('hits', []):
+            base = ts['lines'][h['line']]['start'] if 'line' in h and h['line'] < len(ts['lines']) else ts['start']
+            hits.append((base + h.get('at', 0), h.get('kind', 'boom')))
+    mix = vo + sound.score(N, scenes, data['scenes'], hits, ST, vo).astype(np.float32)
 mix = mix / max(1.0, float(np.abs(mix).max()) / .97)
 sf.write(build / 'raw.wav', mix, SR)
 master(build, A['lufs'])

@@ -1,0 +1,236 @@
+{
+ "title": "13 rupaye ka bijli link, 10 lakh gayab",
+ "format": "short",
+ "voice": {
+  "name": "hm_omega",
+  "lang": "hi",
+  "pitch": 0.94,
+  "room": true
+ },
+ "style": {
+  "look": "noir",
+  "score": "suspense",
+  "cut": "cut",
+  "cam": "push",
+  "music_gain": 0.17,
+  "fx_gain": 0.55
+ },
+ "speed": 1.1,
+ "line_gap": 0.1,
+ "lead": 0.05,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "spin",
+   "hold": 0.15,
+   "bed": 0.6,
+   "hits": [
+    {
+     "line": 0,
+     "at": 0,
+     "kind": "boom",
+     "shake": 0.4
+    },
+    {
+     "line": 1,
+     "kind": "boom"
+    }
+   ],
+   "lines": [
+    {
+     "text": "13 रुपये का एक लिंक…",
+     "say": "तेरह रुपये का एक लिंक…",
+     "speed": 1.1
+    },
+    {
+     "text": "और खाते से 10 लाख गायब।",
+     "say": "और खाते से दस लाख गायब।",
+     "speed": 1.1
+    }
+   ]
+  },
+  {
+   "id": "call",
+   "type": "call",
+   "cut": "glitch",
+   "hold": 0.1,
+   "pulse": true,
+   "bed": 0.5,
+   "source": "The Statesman, NewsMobile",
+   "hits": [
+    {
+     "at": 0.05,
+     "kind": "ring"
+    }
+   ],
+   "lines": [
+    {
+     "text": "नमस्ते, बिजली विभाग से बोल रहा हूँ। आपका मीटर रिन्यू होना है।",
+     "voice": "hm_psi",
+     "fx": "phone",
+     "pause": 0.3,
+     "speed": 1.3
+    },
+    {
+     "text": "बस 13 रुपये भरिए, लिंक भेज रहा हूँ।",
+     "say": "बस तेरह रुपये भरिए, लिंक भेज रहा हूँ।",
+     "voice": "hm_psi",
+     "fx": "phone",
+     "speed": 1.3
+    }
+   ]
+  },
+  {
+   "id": "click",
+   "type": "tap",
+   "cut": "cut",
+   "cam": "pull",
+   "hold": 0.15,
+   "silence": true,
+   "hits": [
+    {
+     "line": 0,
+     "at": 1.3,
+     "kind": "ping"
+    },
+    {
+     "line": 1,
+     "at": -0.1,
+     "kind": "riser"
+    },
+    {
+     "line": 1,
+     "at": 1.2,
+     "kind": "glitch"
+    },
+    {
+     "line": 1,
+     "at": 1.2,
+     "kind": "boom"
+    }
+   ],
+   "lines": [
+    {
+     "text": "सिर्फ 13 रुपये। उन्होंने लिंक खोल दिया।",
+     "say": "सिर्फ तेरह रुपये। उन्होंने लिंक खोल दिया।",
+     "speed": 1.05
+    },
+    {
+     "text": "पुलिस के मुताबिक, उसी पल फोन उनके कब्ज़े में चला गया।",
+     "pause": 0.35,
+     "speed": 1.05
+    }
+   ]
+  },
+  {
+   "id": "drain",
+   "type": "drain",
+   "cut": "flash",
+   "hold": 0.15,
+   "tick": true,
+   "bed": 0.9,
+   "source": "ITDC India, NewsMobile",
+   "hits": [
+    {
+     "line": 0,
+     "at": 0.2,
+     "kind": "debit"
+    },
+    {
+     "line": 0,
+     "at": 0.9,
+     "kind": "debit"
+    },
+    {
+     "line": 0,
+     "at": 1.6,
+     "kind": "debit"
+    },
+    {
+     "line": 1,
+     "at": 1.4,
+     "kind": "boom"
+    }
+   ],
+   "lines": [
+    {
+     "text": "दो बैंक खातों से करीब 5 लाख निकले।",
+     "say": "दो बैंक खातों से करीब पाँच लाख निकले।",
+     "speed": 1.2
+    },
+    {
+     "text": "और उनके नाम पर 5 लाख का लोन भी ले लिया गया।",
+     "say": "और उनके नाम पर पाँच लाख का लोन भी ले लिया गया।",
+     "speed": 1.2
+    }
+   ]
+  },
+  {
+   "id": "pattern",
+   "type": "cases",
+   "cut": "whip",
+   "cam": "drift",
+   "hold": 0.15,
+   "bed": 0.8,
+   "source": "Digit; devdiscourse; the420.in",
+   "hits": [
+    {
+     "line": 0,
+     "at": 2.6,
+     "kind": "boom",
+     "shake": 0.5
+    }
+   ],
+   "lines": [
+    {
+     "text": "ये अकेला मामला नहीं। दिल्ली में इसी चाल से किसी के 9 लाख गए, किसी के 20 लाख।",
+     "say": "ये अकेला मामला नहीं। दिल्ली में इसी चाल से किसी के नौ लाख गए, किसी के बीस लाख।",
+     "speed": 1.2
+    }
+   ]
+  },
+  {
+   "id": "rule",
+   "type": "rule",
+   "cut": "black",
+   "cam": "still",
+   "glow": "second",
+   "hold": 0.15,
+   "bed": 0.3,
+   "lines": [
+    {
+     "text": "याद रखिए: बिल सिर्फ कंपनी के अपने ऐप या वेबसाइट से भरिए, कॉल पर आए लिंक से कभी नहीं।",
+     "speed": 1.3
+    }
+   ]
+  },
+  {
+   "id": "help",
+   "type": "helpline",
+   "cut": "zoom",
+   "glow": "second",
+   "hold": 0.15,
+   "bed": 0.3,
+   "lines": [
+    {
+     "text": "लिंक खुल गया? तुरंत 1930 पर कॉल कीजिए, और बैंक को बताइए।",
+     "say": "लिंक खुल गया? तुरंत उन्नीस सौ तीस पर कॉल कीजिए, और बैंक को बताइए।",
+     "speed": 1.3
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "type": "askcall",
+   "cut": "cut",
+   "hold": 0.7,
+   "bed": 0.4,
+   "lines": [
+    {
+     "text": "आपके पास भी ऐसा कॉल या मैसेज आया है? कमेंट में बताइए।",
+     "speed": 1.25
+    }
+   ]
+  }
+ ]
+}
