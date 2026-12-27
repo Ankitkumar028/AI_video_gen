@@ -1,6 +1,7 @@
 {
  "title": "WhatsApp SIM Binding From January 1",
  "format": "short",
+ "voice": {"name": "am_michael", "lang": "en-us"},
  "speed": 1.2,
  "line_gap": 0.12,
  "lead": 0.1,

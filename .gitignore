@@ -4,6 +4,10 @@ __pycache__/
 episodes/*/build/
 episodes/*/out/
 episodes/*/vo/
+episodes/*/media/
+episodes/*/handoff.md
+sfx/*
+!sfx/README.md
 .env
 *.zip
 .claude/settings.local.json

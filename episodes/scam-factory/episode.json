@@ -1,5 +1,6 @@
 {
  "title": "The Scam Factory",
+ "voice": {"name": "am_michael", "lang": "en-us"},
  "speed": 0.95,
  "scenes": [
   {
