@@ -24,10 +24,18 @@ try {
   for (let i = 0; !(await run('typeof Studio === "object" && document.readyState === "complete"')); i++) { if (i > 100) throw new Error('stage did not load'); await new Promise(r => setTimeout(r, 100)); }
   const custom = path.join(ep, 'scenes.js'); if (fs.existsSync(custom)) await run(fs.readFileSync(custom, 'utf8') + '\n;0');
   await run(`Studio.load(${JSON.stringify({ config, episode, timing })})`);
-  const frame = async t => Buffer.from((await run(`Studio.frame(${t})`)).split(',')[1], 'base64');
+  // clips and stills were cut into frames by scripts/clips.py; the one needed is handed to the page before each frame is drawn
+  const jpg = f => `data:image/${/png$/i.test(f) ? 'png' : /webp$/i.test(f) ? 'webp' : 'jpeg'};base64,` + fs.readFileSync(f).toString('base64'); let shown = null;
+  const frame = async t => {
+    let n = timing.scenes.findIndex(s => t < s.end); if (n < 0) n = timing.scenes.length - 1; const s = timing.scenes[n], count = timing.clips?.[s.id];
+    const f = count ? path.join(ep, 'build/clips', s.id, String(Math.max(0, Math.min(count - 1, Math.floor((t - s.start) * config.video.fps + 1e-6))) + 1).padStart(5, '0') + '.jpg') : null;
+    if (f !== shown) { await run(`Studio.photo(${f ? JSON.stringify(jpg(f)) : 'null'})`); shown = f; }
+    return Buffer.from((await run(`Studio.frame(${t})`)).split(',')[1], 'base64');
+  };
   const i = process.argv.indexOf('--stills');
   if (process.argv.includes('--thumb')) {
     const out = path.join(ep, 'out'); fs.mkdirSync(out, { recursive: true });
+    const art = ['png', 'jpg', 'webp'].map(e => path.join(ep, 'media/thumb_frame.' + e)).find(f => fs.existsSync(f)); if (art) await run(`Studio.photo(${JSON.stringify(jpg(art))})`); // thumb* types draw it with K.photo()
     for (const [n, t] of (await run('Object.keys(Studio.types).filter(k => /^thumb/.test(k))')).entries()) {
       const f = path.join(out, n ? `thumbnail_${String.fromCharCode(97 + n)}.jpg` : 'thumbnail.jpg');
       fs.writeFileSync(f, Buffer.from((await run(`Studio.thumb(${JSON.stringify(t)})`)).split(',')[1], 'base64')); console.log('thumbnail ->', f);
@@ -38,6 +46,8 @@ try {
     for (const [n, t] of list) fs.writeFileSync(path.join(dir, n + '.jpg'), await frame(t));
     console.log('stills ->', dir);
   } else {
+    const missing = episode.scenes.filter(s => s.type === 'clip' && !timing.clips?.[s.id]).map(s => `${s.clip?.id} (${s.id})`);
+    if (missing.length && !process.env.STUDIO_SECONDS) throw new Error(`No image or clip for ${missing.join(', ')}. Add them to media/ and run voice.py again.`);
     const out = path.join(ep, 'out'); fs.mkdirSync(out, { recursive: true }); const mp4 = path.join(out, name + (process.env.STUDIO_SECONDS ? '_test' : '') + '.mp4'), { fps, crf } = config.video;
     // "auto" uses the NVIDIA encoder when it really works on this computer, otherwise the CPU
     const want = config.video.encoder || 'auto', gpu = want !== 'cpu' && spawnSync(timing.ffmpeg, ['-loglevel', 'error', '-f', 'lavfi', '-i', 'color=black:s=1920x1080:d=0.2', '-c:v', 'h264_nvenc', '-f', 'null', '-']).status === 0;

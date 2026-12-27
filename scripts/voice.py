@@ -7,10 +7,14 @@ Own voice, either way (wav, mp3 or m4a):
 - one recording per scene: episodes/<name>/vo/<scene id>.m4a. Line timings inside it are estimated from text length.
 AI voice speed and pauses can be set per episode with "speed", "line_gap" and "lead" in episode.json (a Short reads faster, with shorter pauses).
 An episode can use another AI voice with "voice": {"name": "hm_omega", "lang": "hi"} in episode.json (Hindi voices: hf_alpha, hf_beta, hm_omega, hm_psi).
+A voice whose name ends in "Neural" (en-IN-PrabhatNeural, the default) is read by edge-tts, with rate and pitch set by "mood" (see scripts/edge.py);
+other names use the local Kokoro model. Every AI-voiced scene is also saved as episodes/<name>/vo/01_vo.mp3, 02_vo.mp3...
 Voice modulation (AI voice):
 - episode "voice": {"pitch": 0.94} lowers the narrator without slowing it; "room": true adds a little echo.
 - per line: "speed" (slow, low lines for tension; quicker for relief), "pause" (silence in seconds before the line, e.g. before a reveal),
   "voice" (a second speaker, e.g. the scammer), "fx": "phone" (sounds like a phone call).
+Scene sounds come from the Gemini clips and the user's sfx/ folder (scripts/sfx.py), lowered under the voice by ffmpeg.
+"synth_fx": true in "style" uses the generated effects of scripts/sound.py instead.
 Sound design: "style": {"score": "suspense"} replaces the soft bed with a low drone. Per scene: "bed" (0-1 drone level), "silence": true,
 "pulse": true (heartbeat), "tick": true (clock), and "hits" (see engine/stage.js) for booms, pings, bank-debit tones, risers, phone rings and more.
 """
@@ -18,6 +22,7 @@ import json, subprocess, sys
 from pathlib import Path
 import numpy as np, soundfile as sf, imageio_ffmpeg
 from master import master
+import clips, edge, sfx
 
 ROOT = Path(__file__).resolve().parent.parent
 SR = 24000
@@ -33,6 +38,7 @@ _k = None
 def speak(text, l=None):
     global _k
     l = l or {}
+    if 'job' in l: return ffx(edge.read(l['job'][0], SR), line_fx(l))
     if _k is None:
         from kokoro_onnx import Kokoro
         _k = Kokoro(str(ROOT / 'models/kokoro-v1.0.onnx'), str(ROOT / 'models/voices-v1.0.bin'))
@@ -105,7 +111,7 @@ def split_full(a, texts):
 
 FULL = load('full')
 
-chunks, scenes, t = [], [], 0.0
+chunks, scenes, t, SRC = [], [], 0.0, data['scenes']
 if FULL is not None:  # one recording: lines come from its pauses, scenes follow the script order
     all_lines = [l for s in data['scenes'] for l in s['lines']]; parts = split_full(FULL, [l['text'] for l in all_lines])
     while len(parts) < len(all_lines): parts.append(parts[-1])
@@ -127,25 +133,34 @@ def add(a):
     chunks.append(a); t += len(a) / SR
 def gap(s): add(np.zeros(int(s * SR), np.float32))
 
-for s in data['scenes']:
+todo = []
+for n, s in enumerate(data['scenes']):  # fetch every edge-tts line first, together
+    for l in s['lines']:
+        name = l.get('voice', V['name'])
+        if edge.is_edge(name) and load(s['id']) is None:
+            l['job'] = edge.job(build / 'tts', l.get('say', l['text']), name, edge.mood(s, l, n == 0), l.get('speed', data.get('speed', V['speed']))); todo.append(l['job'])
+if todo: edge.fetch(todo)
+for n, s in enumerate(data['scenes'], 1):
     start, lines, rec = t, [], own(s['id'])
     gap(s.get('lead', data.get('lead', 0.25)))
     if rec is not None:
-        n = [len(l['text']) for l in s['lines']]; t0, d = t, len(rec) / SR; done = 0
-        for l, c in zip(s['lines'], n):
-            lines.append({'text': l['text'], 'start': t0 + d * done / sum(n), 'end': t0 + d * (done + c) / sum(n)}); done += c
+        size = [len(l['text']) for l in s['lines']]; t0, d = t, len(rec) / SR; done = 0
+        for l, c in zip(s['lines'], size):
+            lines.append({'text': l['text'], 'start': t0 + d * done / sum(size), 'end': t0 + d * (done + c) / sum(size)}); done += c
         add(rec)
     else:
+        first = len(chunks)
         for l in s['lines']:
             if l.get('pause'): gap(l['pause'])
             a = speak(l.get('say', l['text']), l); b = t; add(a)
             lines.append({'text': l['text'], 'start': b, 'end': t}); gap(data.get('line_gap', V['line_gap']))
+        edge.export(np.concatenate(chunks[first:]), SR, ep / 'vo' / f'{n:02}_vo.mp3')
     gap(s.get('hold', V['scene_gap']))
     scenes.append({'id': s['id'], 'start': start, 'end': t, 'lines': lines})
     print(f"{s['id']:<14}{start:7.2f} - {t:7.2f}  {'own voice' if rec is not None else V['name']}", flush=True)
 
 vo = np.concatenate(chunks); N = len(vo); mix = vo.copy()
-ST = data.get('style', {})
+ST = data.get('style', {}); SYNTH = ST.get('synth_fx', A.get('synth_fx', False))
 if A['music'] and ST.get('score') != 'suspense':  # original soft bed: slow minor chords, a low pulse, a whoosh on every scene change
     x = np.arange(N) / SR; bed = np.zeros(N); L = 8.0
     chords = [(110, 164.8, 220, 261.6), (87.3, 130.8, 220, 261.6), (98, 146.8, 196, 246.9), (82.4, 123.5, 196, 246.9)]
@@ -171,11 +186,18 @@ if ST.get('score') == 'suspense' and data['scenes']:  # drone, heartbeat, ticks 
         for h in d.get('hits', []):
             base = ts['lines'][h['line']]['start'] if 'line' in h and h['line'] < len(ts['lines']) else ts['start']
             hits.append((base + h.get('at', 0), h.get('kind', 'boom')))
-    mix = vo + sound.score(N, scenes, data['scenes'], hits, ST, vo).astype(np.float32)
+    quiet = data['scenes'] if SYNTH else [{k: v for k, v in d.items() if k not in ('pulse', 'tick')} for d in data['scenes']]  # drone only
+    mix = vo + sound.score(N, scenes, quiet, hits if SYNTH else [], ST, vo).astype(np.float32)
+CL = cfg.get('clips', {})
+stem = clips.sound(ep, SRC, scenes, N, SR, CL.get('gain', .35))  # sound that came with the Gemini clips
+if not SYNTH: stem = stem + sfx.track(N, SR, SRC, scenes, ST, A.get('sfx_gain', .4))
+if stem.any(): mix = mix + sfx.duck(stem, vo, SR, build)
 mix = mix / max(1.0, float(np.abs(mix).max()) / .97)
 sf.write(build / 'raw.wav', mix, SR)
 master(build, A['lufs'])
-(build / 'timing.json').write_text(json.dumps({'duration': N / SR, 'ffmpeg': FF, 'scenes': scenes}, indent=1, ensure_ascii=False), 'utf-8')
+size = (1080, 1920) if data.get('format') == 'short' else (cfg['video']['width'], cfg['video']['height'])
+used = clips.prepare(ep, build, SRC, scenes, size, cfg['video']['fps'])
+(build / 'timing.json').write_text(json.dumps({'duration': N / SR, 'ffmpeg': FF, 'scenes': scenes, 'clips': used}, indent=1, ensure_ascii=False), 'utf-8')
 
 def stamp(s): ms = round(s * 1000); return f'{ms//3600000:02}:{ms//60000%60:02}:{ms//1000%60:02},{ms%1000:03}'
 srt = [l for s in scenes for l in s['lines']]

@@ -6,7 +6,11 @@ description: Researches whether a video topic is worth making for this channel b
 Output: `research/<date>.json` (private, not committed), a ranked table, and one recommendation. Read `studio.config.json` and, if it exists, `analytics/learnings.md` first.
 
 ## 1. Candidates
-List 5 to 8 topics using `../ai-video-studio/references/topics.md`. Treat the same topic in English and in Hindi/Hinglish as two candidates: demand and competition differ. For Hindi or Hinglish, ask the user before planning on their own voice: the stock Kokoro Hindi voices are graded C (https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md). Never assume they will record; if they won't, play them AI samples, or score the English version instead.
+List 5 to 8 topics using `../ai-video-studio/references/topics.md`. Draw them from three sources (from Kreator Iyan's "Stop Uploading Daily Shorts", 4 Oct 2026):
+- **Trending:** news and searches of the last few days.
+- **Outliers:** a Short or video from a small channel in our niche (10K subscribers or fewer) with 3 times or more its channel's usual views, seen on the channel's own Shorts or Videos tab. Take the topic only; never copy the video, script or look.
+- **Proven:** a topic that keeps working on small and big channels alike, over months.
+Then the curiosity test: say the idea in one line to a stranger. If it does not raise a question they want answered, drop it. Treat the same topic in English and in Hindi/Hinglish as two candidates: demand and competition differ. For Hindi or Hinglish, ask the user before planning on their own voice: the stock Kokoro Hindi voices are graded C (https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md). Never assume they will record; if they won't, play them AI samples, or score the English version instead.
 
 ## 2. Evidence, best source first
 1. **YouTube Studio (ask the user).** Studio > Analytics > Trends or Research (names vary by account): for each query, search volume (low/medium/high) and whether it is marked a content gap. Ask for a screenshot or pasted text. The levels are relative, not search counts.

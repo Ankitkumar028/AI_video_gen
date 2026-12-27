@@ -1,6 +1,7 @@
 {
  "title": "Did AI Break UPI and WhatsApp?",
  "format": "short",
+ "voice": {"name": "am_michael", "lang": "en-us"},
  "speed": 1.15,
  "scenes": [
   {"id":"hook","type":"forward","hold":0.3,"lines":[

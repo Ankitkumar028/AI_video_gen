@@ -10,6 +10,7 @@
  "style": {
   "look": "noir",
   "score": "suspense",
+  "synth_fx": true,
   "cut": "cut",
   "cam": "push",
   "music_gain": 0.17,

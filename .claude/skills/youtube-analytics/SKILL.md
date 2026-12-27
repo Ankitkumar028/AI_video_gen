@@ -3,7 +3,8 @@ name: youtube-analytics
 description: Reviews a published video's YouTube Studio numbers, finds the weakest step (reach, clicks, opening, retention), and records lessons that the topic, SEO and recommendation skills use next time. Use when the user shares views, impressions, CTR, retention or asks why a video did well or badly.
 ---
 # After publishing
-1. Ask for a Studio screenshot or pasted numbers at about 48 hours, 7 days and 28 days: impressions, click-through rate, views, average view duration, percentage at 0:30, traffic sources, search terms, new subscribers. Never sign in or change the channel without the user's yes.
+1. For a Short, ask at about 24 and 48 hours for **viewed vs swiped away** and **average percentage viewed** (Studio > the Short > Engagement), plus views and traffic sources. These two decide reach in the feed. Targets from one creator (Kreator Iyan, "Stop Uploading Daily Shorts", 4 Oct 2026): 75% or more viewed, 85% or more average viewed. Under 50% viewed means the idea or hook failed; good viewed with a low average means the story sagged. Also record the publish time in `analytics/uploads.md`, so the next Short can wait 24 to 48 hours (see `youtube-recommendation`, Shorts pass). Spend the time on this review: it is how each video gets 1% better.
+   For a long video, ask at about 48 hours, 7 days and 28 days: impressions, click-through rate, views, average view duration, percentage at 0:30, traffic sources, search terms, new subscribers. Never sign in or change the channel without the user's yes.
 2. Save to `analytics/<slug>.md` with date and hours since publishing. This folder is private and not committed.
 3. Find the first weak step, in this order:
    - **Few impressions:** too early, a narrow topic, or weak early response. Check topic and follow-ups.

@@ -23,6 +23,19 @@ Speed: slow on tension, faster on the fix. [On screen in brackets]. (Sound and p
 8. **[आपके पास ऐसा कॉल आया? 👇]**
    NARRATOR: आपके पास भी ऐसा कॉल या मैसेज आया है? कमेंट में बताइए।
 
+## Hooks
+Written after the script; the first one is used (it is the fastest payoff: the counter shows the whole story in 3 seconds).
+1. 13 रुपये का एक लिंक… और खाते से 10 लाख गायब। (used)
+2. बिजली विभाग का एक कॉल, और 10 लाख का नुकसान।
+3. आपका मीटर रिन्यू होना है? ये कॉल मत उठाइए।
+4. 13 रुपये बचाने के चक्कर में 10 लाख गए।
+5. एक लिंक खोला, और फोन किसी और के हाथ में।
+6. आपके नाम पर 5 लाख का लोन, और आपको पता भी नहीं।
+7. दिल्ली में एक ही चाल से 9 लाख, 10 लाख, 20 लाख गए।
+8. बिजली बिल का ये मैसेज आए, तो रुक जाइए।
+9. सबसे सस्ता फ्रॉड: 13 रुपये।
+10. 13 रुपये का लिंक: पुलिस ने बताया आगे क्या हुआ।
+
 ## Notes
 - About 100 words. Claim in frame 1 (counter), the call by 0:04, the fix at about 0:30.
 - Facts stick to the police account as reported. Not said: the arrest date (it differs between reports), the app or method used to take over the phone (not reported), and the victim's identity.

@@ -5,6 +5,7 @@
 // A scene drawer is fn(K, s): s.t = seconds into scene, s.p(i, d) = 0..1 progress since spoken line i began, s.d = scene data.
 const Studio = (() => {
   const cv = document.getElementById('c'), g = cv.getContext('2d'), types = {};
+  let photo = null; // the current frame of the scene's clip or still (set by scripts/render.mjs)
   let C, L, E, T, W = 1920, H = 1080, V = false;
   // conservative Shorts safe area (third-party guides to Google's template disagree; this avoids all of them)
   const SAFE = { x: 60, y: 220, w: 840, h: 1280 }, LAND = { x: 100, y: 130, w: 1720, h: 760 };
@@ -29,6 +30,8 @@ const Studio = (() => {
     },
     chip(x, y, w, color, label) { const n = 6, p = w / (n + 1); for (let i = 1; i <= n; i++) { K.box(x - w/2 + i*p - w*.02, y - w*.6, w*.04, w*1.2, 3, L.muted); K.box(x - w*.6, y - w/2 + i*p - w*.02, w*1.2, w*.04, 3, L.muted); } K.box(x - w/2, y - w/2, w, w, w*.08, color); if (label) K.text(label, x, y + w*.09, { size: w*.26, align: 'center', color: L.bg, max: w*.9, maxLines: 1 }); },
     phone(x, y, h, fn) { const w = h * .5; K.box(x - w/2, y - h/2, w, h, h*.06, '#05070D', L.muted, 5); K.box(x - w/2 + h*.02, y - h/2 + h*.02, w - h*.04, h - h*.04, h*.045, L.panel); K.box(x - h*.05, y - h/2 + h*.035, h*.1, h*.018, 9, '#05070D'); fn?.(w, h); },
+    // the clip or image, filling the frame; dim darkens it so text on top stays readable
+    photo(dim = 0, over = 1) { if (!photo) return false; const z = Math.max(W / photo.width, H / photo.height) * over, w = photo.width * z, h = photo.height * z; g.drawImage(photo, (W - w) / 2, (H - h) / 2, w, h); if (dim) { g.fillStyle = `rgba(0,0,0,${dim})`; g.fillRect((W - w) / 2, (H - h) / 2, w, h); } return true; },
     source(str) { if (V) K.text('Source: ' + str, 60, 175, { size: 34, color: L.muted, weight: 400, max: 840, maxLines: 2 }); else K.text('Source: ' + str, 100, 1040, { size: 26, color: L.muted, weight: 400, max: 1700, maxLines: 1 }); },
   };
   // built-in scenes lay themselves out inside K.safe, so they work in both shapes
@@ -44,6 +47,13 @@ const Studio = (() => {
   types.list = (K, s) => { const b = K.safe, items = s.d.items, step = Math.min(V ? 210 : 185, (b.h - 240) / items.length), h = step - 30, top = V ? b.y + Math.max(0, (b.h - 200 - items.length * step) / 2) : b.y; K.text(s.d.title, b.x, top + 70, { size: 76, max: b.w, maxLines: V ? 2 : 1 });
     // in a Short the title and items are centred as one block, so a short list does not leave the bottom half empty
     items.forEach((x, i) => { const q = s.p(x.line ?? i, .5), y = top + (V ? 200 : 160) + i * step; K.alpha(q, () => { K.box(b.x - 60 * (1 - q), y, b.w, h, 22, L.panel); K.box(b.x - 60 * (1 - q), y, 16, h, 8, L.accent); K.text(x.text, b.x + 65, y + h * .45, { size: 54, max: b.w - 100, maxLines: 1 }); K.text(x.note || '', b.x + 65, y + h * .79, { size: 36, weight: 400, color: L.muted, max: b.w - 100, maxLines: 1 }); }); }); };
+  // a clip on its own, with an optional big line of text; any other type can also have a "clip" and draws on top of it
+  types.clip = (K, s) => { const b = K.safe, q = s.p(s.d.line || 0, .4);
+    if (!photo) { K.box(b.x, b.y, b.w, b.h, 30, L.panel, L.muted, 4); K.text(`clip ${s.d.clip?.id} not here yet`, b.x + b.w / 2, b.y + b.h / 2, { size: 54, align: 'center', color: L.muted, max: b.w - 80 }); }
+    if (s.d.text) K.alpha(q, () => { const y = b.y + (V ? 150 : 110); K.box(b.x, y - 105, b.w, 150, 24, 'rgba(0,0,0,.6)'); K.text(s.d.text, b.x + b.w / 2, y, { size: V ? 84 : 92, align: 'center', color: L[s.d.color || 'ink'], max: b.w - 50, maxLines: 1 }); }); };
+  const scene = (d, s) => { if (d.clip) K.photo(d.clip.dim ?? C.clips?.dim ?? .15, 1.1); types[d.type](K, s); };
+  // viewers are told when a picture is AI-made
+  const aiLabel = d => { if (!d.clip || !photo || C.clips?.label === false) return; const hi = (E.voice?.lang || C.voice.lang).startsWith('hi'), t = d.clip.label || (hi ? 'AI से बनाया दृश्य' : 'AI-generated scene'); g.font = `600 30px ${L.font}`; const w = g.measureText(t).width + 32, x = V ? 60 : 100, y = V ? 1262 : 40; K.box(x, y, w, 50, 12, 'rgba(0,0,0,.6)'); K.text(t, x + 16, y + 35, { size: 30, weight: 600, color: '#FFFFFF', maxLines: 1 }); };
   const caption = t => {
     const l = T.scenes.flatMap(s => s.lines).find(l => t >= l.start && t < l.end); if (!l) return;
     const w = l.text.split(' '), n = Math.ceil(w.length / (V ? 4 : 8)), per = Math.ceil(w.length / n), parts = []; for (let i = 0; i < w.length; i += per) parts.push(w.slice(i, i + per).join(' '));
@@ -86,7 +96,7 @@ const Studio = (() => {
     if (cut === 'whip') px += W * (1 - ease(k / .28));
     let sh = 0, punch = 0; for (const h of HITS) { const a = t - h.t; if (a >= 0 && a < .6) { sh = Math.max(sh, h.shake * (1 - a / .6) ** 2); if (h.shake) punch = Math.max(punch, 1 - ease(a / .3)); } }
     px += sh * 30 * Math.sin(t * 97); py += sh * 24 * Math.sin(t * 73 + 1); z *= 1 + .06 * punch;
-    K.at(W / 2 + px, H / 2 + py, z, sh * .014 * Math.sin(t * 59), () => { g.translate(-W / 2, -H / 2); types[d.type](K, s); });
+    K.at(W / 2 + px, H / 2 + py, z, sh * .014 * Math.sin(t * 59), () => { g.translate(-W / 2, -H / 2); scene(d, s); });
     if (cut === 'whip' && k < .28) K.alpha(1 - k / .28, () => { for (let n = 0; n < 14; n++) K.box(0, (n * 137 + 40) % H, W, 6 + n % 3 * 4, 3, 'rgba(255,255,255,.18)'); });
     if (d.source) K.source(d.source);
     if (E.show_safe_area) { const b = K.safe; g.setLineDash([16, 12]); g.strokeStyle = '#FF00AA'; g.lineWidth = 4; g.strokeRect(b.x, b.y, b.w, b.h); g.setLineDash([]); }
@@ -96,11 +106,12 @@ const Studio = (() => {
     const flash = Math.max(cut === 'flash' && i ? 1 - k / .2 : 0, since(t, 'flash', .2)); if (flash > 0) { g.fillStyle = `rgba(255,255,255,${clamp(flash) * .9})`; g.fillRect(0, 0, W, H); }
     if (cut === 'black' && k < .35) { g.fillStyle = `rgba(0,0,0,${1 - ease(k / .35)})`; g.fillRect(0, 0, W, H); }
     const gl = Math.max(cut === 'glitch' && i ? 1 - k / .3 : 0, since(t, 'glitch', .3)); if (gl > 0) glitch(t, gl);
-    if (L.captions) caption(t);
+    aiLabel(d); if (L.captions) caption(t);
     g.fillStyle = L.accent; g.fillRect(0, H - 6, W * t / T.duration, 6);
   };
   return {
     types, K,
+    async photo(url) { if (!url) { photo = null; return 0; } const im = new Image(); im.src = url; await im.decode(); photo = im; return 0; },
     load(o) { C = o.config; L = C.look; E = o.episode; T = o.timing; V = E.format === 'short'; [W, H] = V ? [1080, 1920] : [1920, 1080]; cv.width = V ? 1080 : C.video.width; cv.height = V ? 1920 : C.video.height; for (const s of E.scenes) if (!types[s.type]) throw new Error(`Unknown scene type "${s.type}" in ${s.id}`);
       if (E.style) { L = { ...C.look, ...(LOOKS[E.style.look] || {}), ...(E.style.colors || {}) }; HITS = hitTimes(); } },
     thumb(name = 'thumb') { const [tw, th] = V ? [1080, 1920] : [1280, 720]; cv.width = tw; cv.height = th; g.setTransform(tw / W, 0, 0, th / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H); types[name](K); return cv.toDataURL('image/jpeg', .92); },
@@ -110,10 +121,10 @@ const Studio = (() => {
       g.fillStyle = 'rgba(255,255,255,.045)'; const o = t * 6 % 60; for (let x = -60 + o; x < W; x += 60) for (let y = 30; y < H; y += 60) g.fillRect(x, y, 3, 3);
       const s = { t: t - ts.start, dur: ts.end - ts.start, d, T: t, p: (n, dur = .5) => ts.lines[n] ? ease((t - ts.lines[n].start) / dur) : 0 };
       if (E.style) { styled(t, i, s, d); return cv.toDataURL('image/jpeg', .93); }
-      const zoom = 1 + .015 * s.t / s.dur; K.at(W / 2, H / 2, zoom, 0, () => { g.translate(-W / 2, -H / 2); types[d.type](K, s); });
+      const zoom = 1 + .015 * s.t / s.dur; K.at(W / 2, H / 2, zoom, 0, () => { g.translate(-W / 2, -H / 2); scene(d, s); });
       if (d.source) K.source(d.source);
       if (E.show_safe_area) { const b = K.safe; g.setLineDash([16, 12]); g.strokeStyle = '#FF00AA'; g.lineWidth = 4; g.strokeRect(b.x, b.y, b.w, b.h); g.setLineDash([]); }
-      if (L.captions) caption(t);
+      aiLabel(d); if (L.captions) caption(t);
       const wipe = clamp(s.t / .35); if (i && wipe < 1) { g.fillStyle = L.accent; g.fillRect(W * ease(wipe), 0, W, H); }
       g.fillStyle = L.accent; g.fillRect(0, H - 6, W * t / T.duration, 6);
       return cv.toDataURL('image/jpeg', .93);

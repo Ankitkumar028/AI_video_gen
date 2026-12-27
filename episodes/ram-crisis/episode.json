@@ -1,5 +1,6 @@
 {
  "title": "AI Ate Your Phone's RAM",
+ "voice": {"name": "am_michael", "lang": "en-us"},
  "scenes": [
   {"id":"hook","type":"priceTag","source":"Communications Today, 30 Nov 2026","lines":[
    {"text":"This is a Samsung Galaxy A07 5G.","say":"This is a Samsung Galaxy A oh seven, five G."},

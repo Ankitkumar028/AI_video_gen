@@ -22,11 +22,20 @@ Use twice: on the script before voicing, and on the timing before rendering. Nob
 6. **End:** finish on the payoff, then point to one specific next video. No long goodbye.
 7. **Originality:** at least one thing only this channel has: the user's price, test, screen recording or opinion. Ask for it.
 
+## Shorts pass
+From Kreator Iyan, "Stop Uploading Daily Shorts", 4 Oct 2026, https://www.youtube.com/watch?v=rq1jsPjFtnY. One creator's experience (1.6M views), not YouTube guidance; treat the numbers as targets to test against our own results.
+1. **Order of importance:** idea, then hook, then storytelling. If the one-line idea does not make a stranger curious, change the idea; editing will not save it.
+2. **Script first, hooks second.** Write the whole script, then at least 10 different hooks for it in `script.md` under `## Hooks` (a question, a loss, a number, a scene, a contradiction...). Pick the one the video pays off fastest, so the hook never promises something the video does not deliver.
+3. **First 3 seconds:** the hook is complete within 3 seconds, over motion. The feed is a highway; the hook is the speed breaker.
+4. **No dead second:** one emotion carries the whole Short (fear to relief, curiosity to answer). Cut any line that only explains.
+5. **Targets in Studio:** viewed vs swiped away 75% or more; average percentage viewed 85% or more. Below 50% viewed: the idea or hook failed. Good viewed but low average: the storytelling sagged (find the drop).
+6. **Cadence:** 2 to 4 Shorts a week, made with care, rather than one a day. Leave at least 24 hours after a Short before the next one; if it is beating our usual views 2 to 3 times in its first day, wait another 24 hours (48 in all). This is the creator's rule; YouTube has not confirmed that new uploads take attention from older ones, and it costs nothing at our pace.
+
 ## Timing pass
 After `voice.py`: `.venv/Scripts/python scripts/retention.py episodes/<slug>`. Fix or justify every "improve" line before rendering.
 
 ## Distribution plan (add to brief.md)
-- 1 or 2 Shorts, each a complete idea with its own hook, linked to the long video.
+- 1 or 2 Shorts, each a complete idea with its own hook, linked to the long video. Space them at least 24 hours apart (see Shorts pass).
 - A playlist, an end screen to the closest related video, and the next 2 topics for the same viewer.
 - A pinned comment asking something easy and specific.
 - A title/thumbnail test plan. Change one idea at a time.
