@@ -119,7 +119,7 @@ const Studio = (() => {
       let i = T.scenes.findIndex(s => t < s.end); if (i < 0) i = T.scenes.length - 1; const ts = T.scenes[i], d = E.scenes[i];
       g.setTransform(cv.width / W, 0, 0, cv.height / H, 0, 0); g.fillStyle = L.bg; g.fillRect(0, 0, W, H);
       g.fillStyle = 'rgba(255,255,255,.045)'; const o = t * 6 % 60; for (let x = -60 + o; x < W; x += 60) for (let y = 30; y < H; y += 60) g.fillRect(x, y, 3, 3);
-      const s = { t: t - ts.start, dur: ts.end - ts.start, d, T: t, p: (n, dur = .5) => ts.lines[n] ? ease((t - ts.lines[n].start) / dur) : 0 };
+      const s = { t: t - ts.start, dur: ts.end - ts.start, d, T: t, starts: ts.lines.map(l => l.start - ts.start), p: (n, dur = .5) => ts.lines[n] ? ease((t - ts.lines[n].start) / dur) : 0 };
       if (E.style) { styled(t, i, s, d); return cv.toDataURL('image/jpeg', .93); }
       const zoom = 1 + .015 * s.t / s.dur; K.at(W / 2, H / 2, zoom, 0, () => { g.translate(-W / 2, -H / 2); scene(d, s); });
       if (d.source) K.source(d.source);

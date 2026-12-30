@@ -79,7 +79,11 @@ def score(N, scenes, src, hits, style, vo):
         a, b = int(ts['start'] * SR), min(N, int(ts['end'] * SR))
         lvl[a:b] = 0 if d.get('silence') else d.get('bed', style.get('bed', .8)); pul[a:b] = 1 if d.get('pulse') else 0; tk[a:b] = 1 if d.get('tick') else 0
     sm = lambda v: np.convolve(v, np.ones(int(.12 * SR)) / int(.12 * SR), 'same')
-    bed = drone(N) * sm(lvl) + .9 * heartbeat(N) * sm(pul) + .6 * ticks(N) * tk
+    dr = drone(N)
+    if style.get('air'):  # phone speakers play almost nothing under 200 Hz: add the drone's overtones at 220-1200 Hz
+        F = np.fft.rfft(np.tanh(5 * dr / (np.abs(dr).max() + 1e-9))); q = np.fft.rfftfreq(N, 1 / SR); F[(q < 220) | (q > 1200)] = 0
+        a = np.fft.irfft(F, N); dr = dr + style['air'] * a * np.sqrt(np.mean(dr ** 2) / (np.mean(a ** 2) + 1e-12))
+    bed = dr * sm(lvl) + .9 * heartbeat(N) * sm(pul) + .6 * ticks(N) * tk
     level = np.sqrt(np.convolve(vo ** 2, np.ones(2400) / 2400, 'same')); bed *= 1 - .4 * np.clip(level / .05, 0, 1)
     bed *= np.clip(x / .3, 0, 1) * np.clip((N / SR - x) / 1.5, 0, 1)
     fx = np.zeros(N)

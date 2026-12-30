@@ -55,7 +55,7 @@ def sound(ep, src, scenes, N, sr, gain):
         dur, has = probe(clip)
         if not has: continue
         start = c.get('start', 0); need = ts['end'] - ts['start']; speed = fit(dur - start, need)
-        raw = subprocess.run([FF, '-loglevel', 'error', '-ss', str(start), '-i', str(clip), '-vn', '-af', f'atempo={speed:.4f}', '-t', f'{need:.3f}', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+        raw = subprocess.run([FF, '-loglevel', 'error', '-ss', str(start), '-i', str(clip), '-vn', '-af', f'atempo={speed:.4f}' + (',volume=14dB,asoftclip=type=tanh,highpass=f=220,highpass=f=220,volume=-6dB' if c.get('bright') else ''), '-t', f'{need:.3f}', '-ac', '1', '-ar', str(sr), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
         a = np.frombuffer(raw, np.float32).astype(float); i = int(ts['start'] * sr); a = a[:N - i]
         if len(a) < 2: continue
         k = min(int(.08 * sr), len(a) // 2); a[:k] *= np.linspace(0, 1, k); a[-k:] *= np.linspace(1, 0, k)  # no clicks at the cuts

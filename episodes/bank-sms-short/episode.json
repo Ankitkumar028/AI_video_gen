@@ -1,0 +1,246 @@
+{
+ "title": "499 rupaye kate, SMS nahi aaya",
+ "format": "short",
+ "voice": {
+  "name": "hi-IN-MadhurNeural",
+  "lang": "hi"
+ },
+ "style": {
+  "look": "neon",
+  "score": "suspense",
+  "cut": "cut",
+  "cam": "push",
+  "music_gain": 0.3,
+  "air": 0.8
+ },
+ "speed": 1.15,
+ "line_gap": 0.1,
+ "lead": 0.05,
+ "visual_style": "Realistic night-time home in India, deep shadows, cold blue phone light with one small warm lamp, shallow depth of field, tense and quiet.",
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "silentDebit",
+   "hold": 0.1,
+   "hits": [
+    {
+     "line": 0,
+     "kind": "boom"
+    }
+   ],
+   "clip": {
+    "id": "01",
+    "priority": 1,
+    "start": 0,
+    "gain": 3,
+    "frame": "A smartphone lying face down on a wooden bedside table in a dark bedroom, a thin cold blue glow leaking from under its edges, a small warm lamp far behind",
+    "motion": "Slow push in towards the phone while the blue glow under it fades out completely",
+    "sound": "quiet room hum, one soft low thud as the glow goes out, then near silence",
+    "dim": 0.1
+   },
+   "lines": [
+    {
+     "text": "₹499 कटे,",
+     "say": "चार सौ निन्यानवे कटे,",
+     "speed": 1.25
+    },
+    {
+     "text": "SMS नहीं आया।",
+     "say": "एस एम एस नहीं आया।",
+     "speed": 1.15,
+     "mood": "serious"
+    },
+    {
+     "text": "1 जनवरी से ऐसा हो सकता है।",
+     "say": "एक जनवरी से, ऐसा हो सकता है।",
+     "mood": "serious",
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "banks",
+   "type": "bubblesOff",
+   "cut": "flash",
+   "hold": 0.1,
+   "source": "Business Today, 9 Dec 2026",
+   "lines": [
+    {
+     "text": "HDFC, और ICICI…",
+     "say": "एच डी एफ सी, और, आई सी आई सी आई।",
+     "speed": 1.05,
+     "mood": "serious"
+    },
+    {
+     "text": "₹500 तक के भुगतान पर SMS बंद कर रहे हैं।",
+     "say": "पाँच सौ रुपये तक के भुगतान पर, एस एम एस बंद कर रहे हैं।",
+     "speed": 1.2
+    }
+   ]
+  },
+  {
+   "id": "line",
+   "type": "line500",
+   "cut": "whip",
+   "cam": "drift",
+   "hold": 0.1,
+   "source": "RBI Directions, 24 June 2026",
+   "lines": [
+    {
+     "text": "ये फ्रॉड नहीं, बदलाव है।"
+    },
+    {
+     "text": "₹500 से ऊपर SMS आता रहेगा।",
+     "say": "पाँच सौ से ऊपर एस एम एस आता रहेगा।"
+    }
+   ]
+  },
+  {
+   "id": "thief",
+   "type": "thiefText",
+   "cut": "black",
+   "cam": "pull",
+   "hold": 0.2,
+   "pulse": true,
+   "clip": {
+    "id": "04",
+    "priority": 2,
+    "start": 0,
+    "gain": 4,
+    "frame": "A hand in deep shadow reaching towards a small pile of plain unmarked coins on a dark wooden table, no face visible",
+    "motion": "The hand lowers, takes one single coin from the pile and quietly slides it away to the right, out of frame; the other coins do not move; the camera stays almost still",
+    "sound": "one coin scraping slowly across wood, then silence",
+    "dim": 0.1
+   },
+   "lines": [
+    {
+     "text": "पर कोई चुपके से ₹499 निकाल ले…",
+     "say": "पर कोई, चुपके से, चार सौ निन्यानवे रुपये निकाल ले…",
+     "mood": "serious",
+     "speed": 1.15
+    },
+    {
+     "text": "तो आपको पता कब चलेगा?",
+     "mood": "hook",
+     "speed": 1.05,
+     "pause": 0.75
+    }
+   ]
+  },
+  {
+   "id": "days",
+   "type": "fiveDays",
+   "cut": "glitch",
+   "hold": 0.1,
+   "tick": true,
+   "source": "RBI Directions, 24 June 2026",
+   "lines": [
+    {
+     "text": "RBI के नए मुआवज़े के लिए,",
+     "say": "आर बी आई के नए मुआवज़े के लिए,",
+     "speed": 1.2
+    },
+    {
+     "text": "सिर्फ 5 दिन में शिकायत करनी होगी।",
+     "say": "सिर्फ पाँच दिन में, शिकायत करनी होगी।",
+     "speed": 1.08,
+     "mood": "serious",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "id": "both",
+   "type": "twoLocks",
+   "cut": "cut",
+   "hold": 0.1,
+   "source": "RBI Directions, 24 June 2026",
+   "lines": [
+    {
+     "text": "1930 पर भी,",
+     "say": "उन्नीस सौ तीस पर भी,",
+     "mood": "serious",
+     "pause": 0.15
+    },
+    {
+     "text": "और बैंक में भी।",
+     "mood": "serious",
+     "pause": 0.2
+    }
+   ]
+  },
+  {
+   "id": "refund",
+   "type": "refund",
+   "cut": "zoom",
+   "hold": 0.1,
+   "source": "RBI Directions, 24 June 2026",
+   "lines": [
+    {
+     "text": "शर्तें पूरी हुईं,",
+     "speed": 1.2
+    },
+    {
+     "text": "तो 85% तक वापस।",
+     "say": "तो पचासी प्रतिशत तक वापस।",
+     "mood": "hook"
+    },
+    {
+     "text": "वो भी ज़िंदगी में… सिर्फ एक बार।",
+     "say": "वो भी, ज़िंदगी में, सिर्फ एक बार।",
+     "mood": "serious",
+     "speed": 1.0,
+     "pause": 0.35
+    }
+   ]
+  },
+  {
+   "id": "fix",
+   "type": "switches",
+   "cut": "flash",
+   "cam": "still",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "आज ही दो काम कीजिए।",
+     "mood": "hook"
+    },
+    {
+     "text": "पहला: बैंक में अपना ईमेल अपडेट कीजिए।",
+     "pause": 0.25
+    },
+    {
+     "text": "दूसरा: बैंक ऐप के नोटिफिकेशन ऑन कीजिए।",
+     "pause": 0.25
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "phoneLit",
+   "cut": "cut",
+   "hold": 0.1,
+   "clip": {
+    "id": "09",
+    "priority": 3,
+    "start": 1.0,
+    "gain": 1.6,
+    "frame": "The same smartphone on the same wooden bedside table, now face up with a plain softly glowing blank screen, warm lamp light filling the room",
+    "motion": "The phone vibrates twice on the table, its blank screen glowing a little brighter with each buzz; the screen stays blank; slow push in",
+    "sound": "two short phone buzzes on wood, then a calm room",
+    "dim": 0.2,
+    "bright": true
+   },
+   "lines": [
+    {
+     "text": "ताकि अगली बार ₹499 कटें…",
+     "say": "ताकि अगली बार चार सौ निन्यानवे रुपये कटें…"
+    },
+    {
+     "text": "तो खबर आप तक पहुँचे।"
+    }
+   ],
+   "lead": 0.9
+  }
+ ]
+}

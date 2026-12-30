@@ -1,0 +1,237 @@
+{
+ "title": "WhatsApp ka doosra taala",
+ "format": "short",
+ "voice": {
+  "name": "hi-IN-MadhurNeural",
+  "lang": "hi"
+ },
+ "style": {
+  "look": "noir",
+  "score": "suspense",
+  "cut": "cut",
+  "cam": "push",
+  "music_gain": 0.3,
+  "air": 0.8
+ },
+ "speed": 1.15,
+ "line_gap": 0.1,
+ "lead": 0.05,
+ "scenes": [
+  {
+   "id": "hook",
+   "type": "copiedChat",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "आपकी WhatsApp चैट,",
+     "say": "आपकी वॉट्सऐप चैट,",
+     "speed": 1.2,
+     "mood": "hook"
+    },
+    {
+     "text": "आज कॉपी हो सकती है…",
+     "mood": "serious"
+    },
+    {
+     "text": "और सालों बाद पढ़ी जा सकती है।",
+     "mood": "serious",
+     "pause": 0.4
+    }
+   ],
+   "clip": {
+    "id": "01",
+    "priority": 1,
+    "start": 0,
+    "gain": 3,
+    "dim": 0.15,
+    "frame": "One small plain steel box with a heavy closed padlock, alone on a dark metal table in the middle of a vault, seen from the front",
+    "motion": "A thin line of cold light sweeps once across the box, then a faint, see-through copy of the box slowly slides out from behind it to the right and turns solid; the original box and its padlock do not move; very slow push in",
+    "sound": "low electrical hum, one soft scanner sweep, then one deep metallic thud as the copy turns solid"
+   }
+  },
+  {
+   "id": "safe",
+   "type": "lockHolds",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "अभी ये ताला टूटा नहीं है।",
+     "mood": "calm"
+    }
+   ],
+   "source": "Meta Engineering, 21 Dec 2026",
+   "cut": "flash",
+   "cam": "still",
+   "glow": "second",
+   "hits": [
+    {
+     "at": 0.55,
+     "kind": "boom"
+    }
+   ]
+  },
+  {
+   "id": "trick",
+   "type": "stolenBox",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "पर तरकीब ये है:",
+     "mood": "serious"
+    },
+    {
+     "text": "बंद डिब्बा आज चुराओ,",
+     "mood": "serious"
+    },
+    {
+     "text": "चाबी बाद में बनाओ।",
+     "mood": "serious",
+     "pause": 0.3
+    }
+   ],
+   "source": "Meta Engineering, 21 Dec 2026",
+   "clip": {
+    "id": "03",
+    "priority": 2,
+    "start": 0,
+    "gain": 3,
+    "dim": 0.15,
+    "frame": "A black-gloved hand holding the same closed steel box with its padlock in front of a dark metal shelf full of identical locked steel boxes, no face visible",
+    "motion": "The gloved hand slides the box into the empty space on the shelf and pulls back into the dark; the padlock stays closed; the camera stays almost still",
+    "sound": "metal scraping on metal, one solid clunk, then silence"
+   },
+   "cut": "black",
+   "cam": "push"
+  },
+  {
+   "id": "key",
+   "type": "futureKey",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "वो चाबी, भविष्य का क्वांटम कंप्यूटर बन सकता है।",
+     "mood": "serious",
+     "pause": 0.3
+    }
+   ],
+   "cut": "cut",
+   "cam": "drift"
+  },
+  {
+   "id": "second",
+   "type": "secondLock",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "इसलिए WhatsApp दूसरा ताला लगा रहा है।",
+     "say": "इसलिए वॉट्सऐप, दूसरा ताला लगा रहा है।",
+     "mood": "hook"
+    },
+    {
+     "text": "अब चोर को दोनों तोड़ने होंगे।"
+    },
+    {
+     "text": "यही है पोस्ट-क्वांटम क्रिप्टोग्राफी।",
+     "say": "यही है, पोस्ट क्वांटम क्रिप्टोग्राफी।",
+     "pause": 0.2
+    }
+   ],
+   "source": "Meta Engineering, 21 Dec 2026",
+   "cut": "zoom",
+   "cam": "push",
+   "glow": "second",
+   "hits": [
+    {
+     "line": 0,
+     "at": 1.35,
+     "kind": "boom"
+    }
+   ]
+  },
+  {
+   "id": "you",
+   "type": "noSwitch",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "आपको क्या करना है?",
+     "mood": "hook"
+    },
+    {
+     "text": "कुछ नहीं।",
+     "mood": "calm",
+     "pause": 0.2
+    },
+    {
+     "text": "कोई सेटिंग ऑन नहीं करनी।"
+    }
+   ],
+   "source": "The Hacker News, 23 Dec 2026",
+   "cut": "whip",
+   "cam": "still",
+   "glow": "second"
+  },
+  {
+   "id": "scam",
+   "type": "fakeLink",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "तो “क्वांटम अपडेट” का लिंक आए…",
+     "say": "तो, क्वांटम अपडेट का लिंक आए…",
+     "mood": "serious"
+    },
+    {
+     "text": "मत दबाइए।",
+     "mood": "hook"
+    },
+    {
+     "text": "अपडेट सिर्फ Play Store या App Store से।",
+     "say": "अपडेट सिर्फ, प्ले स्टोर या ऐप स्टोर से।",
+     "pause": 0.25
+    }
+   ],
+   "cut": "glitch",
+   "cam": "push",
+   "hits": [
+    {
+     "line": 1,
+     "kind": "boom"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "type": "openBox",
+   "hold": 0.1,
+   "lines": [
+    {
+     "text": "पर जो पहले ही कॉपी हो चुका,",
+     "mood": "serious"
+    },
+    {
+     "text": "उसे नया ताला नहीं बचा सकता।",
+     "mood": "serious"
+    },
+    {
+     "text": "इसलिए ताला आज बदल रहा है।",
+     "mood": "calm"
+    }
+   ],
+   "source": "Meta Engineering, 21 Dec 2026; icon: WABetaInfo",
+   "clip": {
+    "id": "08",
+    "priority": 3,
+    "start": 0,
+    "gain": 3,
+    "dim": 0.2,
+    "frame": "The same steel box on the same dark metal table, now with two heavy padlocks side by side, the left one closed and the right one still open, with the shelf of old locked boxes blurred in the dark behind",
+    "motion": "The open padlock on the right snaps shut by itself; nothing else moves; very slow push in",
+    "sound": "near silence, then one sharp heavy lock click with a short echo"
+   },
+   "cut": "black",
+   "cam": "pull"
+  }
+ ],
+ "visual_style": "Realistic dark underground storage vault, black and steel grey, one hard cold white light from above, thin mist, a touch of deep red light in the background, sharp metal textures, tense heist-film mood."
+}
